@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Find Doctors - DengueCare Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#13ec5b",
+                "background-light": "#f6f8f6",
+                "background-dark": "#102216",
+              },
+              fontFamily: {
+                "display": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .sidebar-active {
+            @apply bg-primary/10 text-primary border-r-4 border-primary;
+        }
+        .sidebar-link {
+            @apply flex items-center gap-3 px-6 py-4 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 font-display min-h-screen flex">
+<aside class="fixed inset-y-0 left-0 w-64 bg-white dark:bg-background-dark border-r border-slate-200 dark:border-slate-800 flex flex-col z-50">
+<div class="p-6 flex items-center gap-2 mb-4">
+<div class="bg-primary p-1.5 rounded-lg">
+<span class="material-icons text-white">medical_services</span>
+</div>
+<span class="font-bold text-xl tracking-tight">Dengue<span class="text-primary">Care</span></span>
+</div>
+<nav class="flex-1">
+<a class="sidebar-link" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-medium">Home</span>
+</a>
+<a class="sidebar-link" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-medium">Check-in</span>
+</a>
+<a class="sidebar-link" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-medium">History</span>
+</a>
+<a class="sidebar-link sidebar-active" href="#">
+<span class="material-symbols-outlined">medical_information</span>
+<span class="font-medium">Consult Doctor</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<a class="sidebar-link rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<div class="flex-1 ml-64 flex flex-col min-h-screen">
+<header class="sticky top-0 z-40 bg-white dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-8 py-4 flex items-center justify-between">
+<div>
+<h1 class="text-xl font-bold">Consult a Doctor</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Find and book specialized medical care</p>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-icons p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors relative">
+                notifications
+                <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-background-dark"></span>
+</button>
+<div class="flex items-center gap-3 pl-6 border-l border-slate-200 dark:border-slate-800">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold leading-none">Alex Johnson</p>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">Patient ID: #DC-2044</p>
+</div>
+<div class="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden border border-primary/30">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq7sI1qQJ2Z98aaNs1U6Zsqd6u9vtvpvO_bdyN-8FWy0s--PzC-TY-ajRNmU_HCd-RjPbHFs0Pq1SQGm8D8X0sXCDaFLQSXBfyKlpbIt8d3Uj9_DvYt9gE7oTdYzItGdCNszZdz88BInmHTJZiV0VyQWr3MKnKlt-ohMMipacU8SBHYKdqDMbBS2j1Xlz5TBGH5zvdTb6GmkJ2x6M1OIgU3vvyZ0wEg7IsUlCh4hp5fnslvrl04qBVYiCSWV1LoFdQBpcc43a-Bg"/>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 p-8">
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 mb-8">
+<div class="flex flex-col lg:flex-row lg:items-center gap-6">
+<div class="flex-1 relative">
+<span class="material-icons absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Search by name, specialty, or clinic..." type="text"/>
+</div>
+<div class="flex flex-wrap gap-3">
+<div class="relative min-w-[140px]">
+<select class="w-full appearance-none pl-4 pr-10 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-1 focus:ring-primary outline-none">
+<option>All Specialties</option>
+<option>Dengue Specialist</option>
+<option>General Physician</option>
+<option>Infectious Disease</option>
+</select>
+<span class="material-icons absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+<div class="relative min-w-[140px]">
+<select class="w-full appearance-none pl-4 pr-10 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-1 focus:ring-primary outline-none">
+<option>Rating: 4.0+</option>
+<option>4.5+</option>
+<option>5.0 Only</option>
+</select>
+<span class="material-icons absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+<button class="px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">tune</span>
+                        Filters
+                    </button>
+</div>
+</div>
+<div class="mt-4 flex items-center justify-between text-sm">
+<span class="text-slate-500">Showing 24 specialized doctors near <span class="text-primary font-medium">New York, NY</span></span>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+<span class="text-slate-500">9 doctors online now</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:border-primary/20 transition-all group">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="relative">
+<img alt="Doctor" class="w-20 h-20 rounded-2xl object-cover border-2 border-white dark:border-slate-800 shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrDZabOlDdJeGbkoBAs2M71yIVVMLJB4HLNRVFNXFNyRTpVAxMfg2vkLjg1-ICOfJKPJBzT-LvePhtESTRUuc8h2DXDnEl-v4HZYCYWlPO00KwWIAYybBuDF3JO6S6MN7lnSkhkN6h5UfpvEz_pXeaCPmLjiIw5EoMpGk2DYhUoBHN5x_24D9pjW3R-Qgre0OgVnoM4af3dUXRZL--M5mQRGgWTLhc7kAH6GIRB6dDaYQMybA_OIzHD1j6A8fQDz9syLKxT8TvMA"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-primary border-4 border-white dark:border-slate-900 rounded-full" title="Available Now"></div>
+</div>
+<div class="flex items-center bg-primary/10 text-primary px-2.5 py-1 rounded-lg text-[10px] font-bold tracking-wider">
+<span class="material-icons text-xs mr-1">verified</span>
+                            VERIFIED
+                        </div>
+</div>
+<div>
+<h3 class="font-bold text-lg group-hover:text-primary transition-colors">Dr. Aris Thorne</h3>
+<p class="text-primary font-semibold text-sm mb-4">Dengue Specialist</p>
+<div class="space-y-3 mb-6">
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3 text-primary">star</span>
+<span class="font-bold text-slate-800 dark:text-slate-200 mr-1">4.9</span> (120 reviews)
+                            </div>
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3">work_outline</span>
+                                12+ Years Experience
+                            </div>
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3 text-slate-400">location_on</span>
+                                Central Medical Hub, NY
+                            </div>
+</div>
+</div>
+<button class="w-full bg-primary text-black font-bold py-3.5 rounded-xl hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">calendar_month</span>
+                        Book Appointment
+                    </button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-primary/30 overflow-hidden hover:shadow-xl transition-all group relative">
+<div class="absolute top-0 right-0">
+<div class="bg-primary text-black text-[10px] font-black px-3 py-1.5 rounded-bl-xl uppercase tracking-tighter">
+                        Instant Consult
+                    </div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="relative">
+<img alt="Doctor" class="w-20 h-20 rounded-2xl object-cover border-2 border-white dark:border-slate-800 shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFi4uYas6AZRkQt5hXnsPbCIc7z6HAhwlcJMg7i3msmBTegr3OsKQeGQoQkXmQktBi86F9paLbMy0_T665t4yt6KUGJS-gs08qgFKuRjJAp8CPL1-NWnoPKwhOmn1vPfligHTNey8-DR_ypjZGrAYOTwYsfnVdrieNKu0wwE2ew0vNY8R8WTBjCqZ7M8u94qf31yobPpOxxJ962Wh6HNkJwnsv3qZ7pjLmHdv5jR0aiJ_vdbrq-C-mXQVNcNv8RvZ5_nN2c3Hiqg"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-primary border-4 border-white dark:border-slate-900 rounded-full" title="Available Now"></div>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-lg group-hover:text-primary transition-colors">Dr. Julian Vance</h3>
+<p class="text-primary font-semibold text-sm mb-4">Principal Dengue Specialist</p>
+<div class="space-y-3 mb-6">
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3 text-primary">star</span>
+<span class="font-bold text-slate-800 dark:text-slate-200 mr-1">5.0</span> (340 reviews)
+                            </div>
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3">work_outline</span>
+                                20+ Years Experience
+                            </div>
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3 text-slate-400">location_on</span>
+                                Metropolis General, NY
+                            </div>
+</div>
+</div>
+<button class="w-full bg-slate-900 dark:bg-primary text-white dark:text-black font-bold py-3.5 rounded-xl hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">videocam</span>
+                        Start Consult Now
+                    </button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:border-primary/20 transition-all group">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="relative">
+<img alt="Doctor" class="w-20 h-20 rounded-2xl object-cover border-2 border-white dark:border-slate-800 shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbw3g5RR-AipIFiD2DoOgJbLTKGAiT1AJ8qpkxCWIgVd9hvDxcQRvyMJesLBJcEMvUUm1IBhYuwmXKTjYCiuyA7ngSv4yANTxYkRGKQTfElM2IdzbXmdU7z53wBKW1msDhN5Z0Zq3MHI6AF1kEDPJDD5wW_NX0bgy6CfV3yxq9Np4XIvIOP87_NAI2h2P6FIBMSZWOOkr912ymNUA0p_O2y6pMsAIsBI-Ln-C6iat7X0tZux4_vzLc5wUImiiIY4VnjyDBepQVXQ"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-primary border-4 border-white dark:border-slate-900 rounded-full" title="Available Now"></div>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-lg group-hover:text-primary transition-colors">Dr. Sarah Jenkins</h3>
+<p class="text-primary font-semibold text-sm mb-4">Infectious Disease Specialist</p>
+<div class="space-y-3 mb-6">
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3 text-primary">star</span>
+<span class="font-bold text-slate-800 dark:text-slate-200 mr-1">4.8</span> (95 reviews)
+                            </div>
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3">work_outline</span>
+                                8 Years Experience
+                            </div>
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3 text-slate-400">location_on</span>
+                                Westview Health, NJ
+                            </div>
+</div>
+</div>
+<button class="w-full bg-primary text-black font-bold py-3.5 rounded-xl hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">calendar_month</span>
+                        Book Appointment
+                    </button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:border-primary/20 transition-all group">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="relative">
+<img alt="Doctor" class="w-20 h-20 rounded-2xl object-cover border-2 border-white dark:border-slate-800 shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPCvrEp6v2mjS8tBtB8HS0HdXkC3Q2nVgVwxkZPJTc2AoZggbSdI1PGvl6Ged9x-BttNZxi5yBidJStDlK_ae3tfJ2PIMBh30eqBmcP8VelcbxNCTr0pBT8cow2F1kmx5vxwX23o8lvDr2w86IX4Hqo6VkAPOa27Dg2m11FRV4vSMWpEWw3wiORLmOdWPhvkprFnus5_0WgvW1oIAIFQQUshM2U7iZg42UjUAJeUUU3jlqFuOQedBpD2B-sDdfwA6KRD4Yoikj_g"/>
+</div>
+<div class="flex items-center bg-primary/10 text-primary px-2.5 py-1 rounded-lg text-[10px] font-bold tracking-wider">
+<span class="material-icons text-xs mr-1">verified</span>
+                            VERIFIED
+                        </div>
+</div>
+<div>
+<h3 class="font-bold text-lg group-hover:text-primary transition-colors">Dr. Marcus Chen</h3>
+<p class="text-primary font-semibold text-sm mb-4">General Physician</p>
+<div class="space-y-3 mb-6">
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3 text-primary">star</span>
+<span class="font-bold text-slate-800 dark:text-slate-200 mr-1">4.7</span> (210 reviews)
+                            </div>
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3">work_outline</span>
+                                15+ Years Experience
+                            </div>
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3 text-slate-400">location_on</span>
+                                Brooklyn Medical, NY
+                            </div>
+</div>
+</div>
+<button class="w-full bg-primary text-black font-bold py-3.5 rounded-xl hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">calendar_month</span>
+                        Book Appointment
+                    </button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:border-primary/20 transition-all group">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="relative">
+<img alt="Doctor" class="w-20 h-20 rounded-2xl object-cover border-2 border-white dark:border-slate-800 shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3wT0c9CzJkJkVzQWohTk41BCluhcWtqawxKiecA7-oteM2LfcVc71tfitgwwljD3tyWPbACVhfmHhSCzbgtV3zZLBcgnw4REHxm3yt853u-WEOpzqcbG0WaMk1dEH3S9dvcU74QahUQvdwNT1M2zUTAs9FJi4CdGiWx8cxWHiWBAoTJEjmMUYvIck-bGeCTsKSTbNxseEtBcDGl82RA8OC-3HFGSqncloSAY3p6T6txeQVCQl7IccQkjIwFNQwKqP1FpqPz4dNA"/>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-lg group-hover:text-primary transition-colors">Dr. Elena Rodriguez</h3>
+<p class="text-primary font-semibold text-sm mb-4">Pediatrician</p>
+<div class="space-y-3 mb-6">
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3 text-primary">star</span>
+<span class="font-bold text-slate-800 dark:text-slate-200 mr-1">4.9</span> (88 reviews)
+                            </div>
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3">work_outline</span>
+                                10 Years Experience
+                            </div>
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3 text-slate-400">location_on</span>
+                                KidsCare Center, CT
+                            </div>
+</div>
+</div>
+<button class="w-full bg-primary text-black font-bold py-3.5 rounded-xl hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">calendar_month</span>
+                        Book Appointment
+                    </button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:border-primary/20 transition-all group">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="relative">
+<img alt="Doctor" class="w-20 h-20 rounded-2xl object-cover border-2 border-white dark:border-slate-800 shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtU3rxfQr_BxH6qrSfkLtUvp6tdYum4r8f3NL5kBTEqUsO8UGaoDWUKE_2x1xhabUR_Ebr_IIYtbx5uB_fE4QZlFNeClhRFlYw6_uKsay8tDkwLDz8FrJZUmt--8vQ-5HznWDEqaqc0IE0pt1CSXuvi7XSHjRZ6GGSt4e_C_apExBoi7rbkO1fp34NP9LymbIOyqkY-WU2QYDFczGsI70dNA6NTV_4g5tc8azj2G8ADqHmuzQkots8wTQkQMDaoJCHCGP98m5YNQ"/>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-lg group-hover:text-primary transition-colors">Dr. Monica Geller</h3>
+<p class="text-primary font-semibold text-sm mb-4">General Physician</p>
+<div class="space-y-3 mb-6">
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3 text-primary">star</span>
+<span class="font-bold text-slate-800 dark:text-slate-200 mr-1">4.6</span> (52 reviews)
+                            </div>
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3">work_outline</span>
+                                5 Years Experience
+                            </div>
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm">
+<span class="material-icons text-base mr-3 text-slate-400">location_on</span>
+                                Uptown Clinic, NY
+                            </div>
+</div>
+</div>
+<button class="w-full bg-primary text-black font-bold py-3.5 rounded-xl hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">calendar_month</span>
+                        Book Appointment
+                    </button>
+</div>
+</div>
+</div>
+<div class="mt-12 mb-10 flex justify-center items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl bg-primary text-black font-bold shadow-lg shadow-primary/20">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 transition-colors">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 transition-colors">3</button>
+<span class="px-2 text-slate-400">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 transition-colors">12</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="bg-slate-900 rounded-3xl overflow-hidden relative min-h-[240px] flex items-center mb-8">
+<div class="absolute inset-0 opacity-30 grayscale hover:grayscale-0 transition-all duration-700">
+<img alt="Map View" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFvUZBknZPdN7hv7ICmiSOv8r4rh39NPTKMVVR3l5t5T88BPf55dvt3mQDVFDme9_YIAI2-EMWwqL1p64FnMyTpnYtacJ3ypehsnsxu54XrwKQxvNUsmvyzP7Z0LYxxzwV8rjFd1JRmthWoq4LM44Mv3PMwcL94T-wn4O1T4A3EH_BmbSmUr26WSqAOeLsG4-9KU16Na-vw9jsOGBhdN5fDNhQ19xa7U6FZgz9_fdPPB6vbm6WdWMNN4K6EeeBpSAPJivVIKGVEQ"/>
+</div>
+<div class="relative z-10 p-10 max-w-xl">
+<h2 class="text-2xl font-bold text-white mb-3">Prefer an in-person visit?</h2>
+<p class="text-slate-400 mb-6 text-sm">Explore our interactive map to locate the closest clinic or certified Dengue management center in your current area.</p>
+<button class="bg-primary text-black px-6 py-3 rounded-xl font-bold hover:brightness-110 active:scale-95 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined">map</span>
+                    Open Interactive Map
+                </button>
+</div>
+</div>
+</main>
+<footer class="bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 py-6 px-8 text-center text-xs text-slate-500">
+<div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+<p>© 2024 DengueCare Platform. For emergency assistance, please call <span class="text-primary font-bold">911</span> or your local medical emergency service.</p>
+<div class="flex gap-4">
+<a class="hover:text-primary" href="#">Help Center</a>
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+</div>
+
+</body></html>

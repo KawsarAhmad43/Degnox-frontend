@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>DengueAware | Combat Dengue Together</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="assets/scripts/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body
+    class="font-display bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 min-h-screen transition-colors duration-300">
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+                    <span class="material-icons">health_and_safety</span>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Dengue<span
+                        class="text-primary">Aware</span></span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="login.html"
+                    class="hidden md:block text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors">Log
+                    In</a>
+                <!-- Language Toggle Component -->
+                <div
+                    class="flex items-center bg-primary/10 dark:bg-primary/5 p-1 rounded-full border border-primary/20">
+                    <button
+                        class="px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 bg-primary text-white shadow-sm">
+                        English
+                    </button>
+                    <button
+                        class="px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-primary">
+                        বাংলা
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="relative overflow-hidden pt-16 pb-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span
+                    class="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary text-xs font-bold tracking-wider uppercase mb-4">
+                    Public Health Initiative
+                </span>
+                <h1 class="text-5xl md:text-6xl font-bold text-slate-900 dark:text-white mb-6 leading-tight">
+                    Together, We Can <span class="text-primary">Stop Dengue</span>.
+                </h1>
+                <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Access real-time information, track cases in your area, and learn how to protect your family from
+                    the Aedes mosquito. Reliable health data at your fingertips.
+                </p>
+            </div>
+
+            <!-- Path Selection Cards -->
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Path 1: Learn -->
+                <div
+                    class="group relative bg-white dark:bg-slate-900/50 p-8 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div
+                        class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-icons text-3xl">menu_book</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">Learn About Dengue</h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                        Educational resources on symptoms, prevention methods, and common myths. Stay informed to stay
+                        safe.
+                    </p>
+                    <a href="education.html"
+                        class="flex items-center text-sm font-bold text-primary group-hover:translate-x-2 transition-transform">
+                        EXPLORE EDUCATION <span class="material-icons ml-1 text-sm">arrow_forward</span>
+                    </a>
+                    <div
+                        class="absolute inset-0 rounded-xl pointer-events-none border-2 border-transparent group-hover:border-primary/20 transition-colors">
+                    </div>
+                </div>
+
+                <!-- Path 2: Main App -->
+                <div
+                    class="group relative bg-white dark:bg-slate-900/50 p-8 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div
+                        class="w-14 h-14 bg-primary rounded-lg flex items-center justify-center text-white mb-6 group-hover:rotate-6 transition-transform shadow-lg shadow-primary/20">
+                        <span class="material-icons text-3xl">dashboard</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">Access Main App</h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                        Interactive symptom checker, hospital locator, and neighborhood risk maps. Management tools for
+                        everyone.
+                    </p>
+                    <a href="registration_step_1.html"
+                        class="w-full py-4 bg-primary hover:bg-primary/90 text-white font-bold rounded-lg transition-colors flex items-center justify-center gap-2">
+                        LAUNCH APP <span class="material-icons">launch</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorative background elements -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 -z-10 w-full h-full opacity-30 pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/20 blur-[100px] rounded-full"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/10 blur-[120px] rounded-full"></div>
+        </div>
+    </main>
+
+    <!-- Brief Info Section -->
+    <section class="py-20 border-t border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="flex-1">
+                    <img alt="Medical professional with safety equipment"
+                        class="rounded-xl shadow-2xl object-cover h-80 w-full"
+                        data-alt="Doctor providing healthcare consultation in clinic"
+                        src="assets/images/doctor_consultation.jpg" />
+                </div>
+                <div class="flex-1 space-y-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Immediate Awareness</h2>
+                    <div class="flex gap-4">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                            <span class="material-icons">bug_report</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Identify the Aedes Mosquito</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Recognizable by white markings on its
+                                legs and a marking in the form of a lyre on the upper surface of its thorax.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                            <span class="material-icons">thermostat</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Common Symptoms</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">High fever, severe headache, pain
+                                behind the eyes, muscle and joint pains, and rash.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                            <span class="material-icons">emergency_share</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">When to Seek Medical Help</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">If you experience persistent vomiting,
+                                severe abdominal pain, or difficulty breathing, seek immediate medical attention.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-white">
+                            <span class="material-icons text-sm">health_and_safety</span>
+                        </div>
+                        <span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">DengueAware</span>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 max-w-sm">
+                        A dedicated platform for Dengue awareness and management, providing verified medical information
+                        and community tools to fight the epidemic.
+                    </p>
+                </div>
+                <div>
+                    <h5 class="font-bold text-slate-900 dark:text-white mb-4">Resources</h5>
+                    <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+                        <li><a class="hover:text-primary transition-colors" href="#">Prevention Guide</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Hospital List</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Symptom Checker</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-slate-900 dark:text-white mb-4">Support</h5>
+                    <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+                        <li><a class="hover:text-primary transition-colors text-red-500 font-bold" href="#">Emergency
+                                Hotline: 16263</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Contact Us</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div
+                class="pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-slate-400">© 2023 DengueAware Project. Developed for Public Safety.</p>
+                <div class="flex gap-6">
+                    <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                            class="material-icons text-lg">facebook</span></a>
+                    <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                            class="material-icons text-lg">language</span></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

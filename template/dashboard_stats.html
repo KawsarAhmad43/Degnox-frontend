@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>User Dashboard: Stats &amp; History</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="assets/scripts/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 py-8 md:px-8 lg:px-12">
+        <!-- Header Section -->
+        <header class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <a href="dashboard_overview.html"
+                    class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 transition-colors">
+                    <span class="material-icons text-slate-500">arrow_back</span>
+                </a>
+                <div>
+                    <h1 class="text-3xl font-bold tracking-tight">Health History</h1>
+                    <p class="text-slate-500 dark:text-slate-400 mt-1">Monitor your recovery progress and tracking
+                        history.</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <button
+                    class="flex items-center gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-2 rounded-lg font-medium shadow-sm hover:bg-slate-50 transition-colors">
+                    <span class="material-icons text-xl">file_download</span>
+                    Download Report
+                </button>
+                <a href="health_assessment_symptoms.html"
+                    class="bg-primary text-slate-900 px-4 py-2 rounded-lg font-bold shadow-sm hover:opacity-90 transition-opacity flex items-center gap-2">
+                    <span class="material-icons text-sm">add</span>
+                    New Check-in
+                </a>
+            </div>
+        </header>
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            <!-- Stat Card 1 -->
+            <div
+                class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="p-2 bg-primary/10 rounded-lg">
+                        <span class="material-icons text-primary">history</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-4xl font-bold">04</span>
+                    <span class="text-slate-500 text-sm">Episodes</span>
+                </div>
+                <p class="mt-2 text-xs text-slate-400">Total occurrences recorded</p>
+            </div>
+            <!-- Stat Card 2 -->
+            <div
+                class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="p-2 bg-primary/10 rounded-lg">
+                        <span class="material-icons text-primary">fact_check</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Active</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-4xl font-bold">128</span>
+                    <span class="text-slate-500 text-sm">Check-ins</span>
+                </div>
+                <p class="mt-2 text-xs text-slate-400">Daily symptom logs submitted</p>
+            </div>
+            <!-- Stat Card 3 -->
+            <div
+                class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 lg:col-span-2 relative overflow-hidden">
+                <div class="relative z-10">
+                    <h3 class="font-semibold text-lg mb-2">Recovery Health Score</h3>
+                    <div class="flex items-center gap-4">
+                        <div class="w-full bg-slate-100 dark:bg-slate-700 h-3 rounded-full overflow-hidden">
+                            <div class="bg-primary h-full rounded-full w-3/4"></div>
+                        </div>
+                        <span class="font-bold text-primary">75%</span>
+                    </div>
+                    <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">Based on your recent 14-day symptom
+                        consistency.</p>
+                </div>
+                <div class="absolute -right-4 -bottom-4 opacity-10">
+                    <span class="material-icons text-[120px]">analytics</span>
+                </div>
+            </div>
+        </div>
+        <!-- History Section -->
+        <div
+            class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden">
+            <div class="p-6 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <h2 class="text-xl font-bold">Recent History</h2>
+                    <span
+                        class="bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-md text-xs font-medium">Last
+                        3 months</span>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr
+                            class="bg-slate-50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
+                            <th class="px-6 py-4">Date Reported</th>
+                            <th class="px-6 py-4">Symptom Severity</th>
+                            <th class="px-6 py-4">Case Status</th>
+                            <th class="px-6 py-4">Monitoring</th>
+                            <th class="px-6 py-4 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+                        <!-- History Item 1 -->
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+                            <td class="px-6 py-4">
+                                <div class="flex flex-col">
+                                    <span class="font-medium">Nov 02, 2023</span>
+                                    <span class="text-xs text-slate-400">09:15 AM</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span
+                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
+                                    Moderate
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+                                    <span class="text-sm font-medium">Ongoing</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex -space-x-2">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 border-2 border-white dark:border-slate-800 flex items-center justify-center text-[10px] font-bold">
+                                        +2</div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <button class="text-slate-400 hover:text-primary transition-colors">
+                                    <span class="material-icons">chevron_right</span>
+                                </button>
+                            </td>
+                        </tr>
+                        <!-- History Item 2 -->
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+                            <td class="px-6 py-4">
+                                <div class="flex flex-col">
+                                    <span class="font-medium">Oct 24, 2023</span>
+                                    <span class="text-xs text-slate-400">02:30 PM</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span
+                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 border border-green-200 dark:border-green-800">
+                                    Mild
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="h-2 w-2 rounded-full bg-slate-400"></span>
+                                    <span class="text-sm font-medium text-slate-500">Closed</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex -space-x-2">
+                                    <span class="material-icons text-slate-300">account_circle</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <button class="text-slate-400 hover:text-primary transition-colors">
+                                    <span class="material-icons">chevron_right</span>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- Call to Action -->
+        <div
+            class="mt-8 bg-primary/10 border border-primary/20 p-6 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex gap-4 items-start">
+                <div class="p-3 bg-primary/20 rounded-full">
+                    <span class="material-icons text-primary">notifications_active</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg leading-tight">Enable Daily Reminders?</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Get notifications for your symptom
+                        check-ins to maintain high data accuracy.</p>
+                </div>
+            </div>
+            <div class="flex gap-3 shrink-0">
+                <button
+                    class="px-6 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold hover:bg-slate-50 transition-colors">Dismiss</button>
+                <button
+                    class="px-6 py-2 rounded-lg bg-primary text-slate-900 font-bold hover:opacity-90 transition-opacity">Enable
+                    Now</button>
+            </div>
+        </div>
+    </div>
+    <script src="assets/scripts/main.js"></script>
+</body>
+
+</html>

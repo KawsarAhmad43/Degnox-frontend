@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Appointments Hub | Dengue Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "sidebar-light": "#ffffff",
+                        "sidebar-dark": "#0c1a11",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .nav-item {
+            @apply flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary;
+        }
+        .nav-item.active {
+            @apply bg-primary/20 text-slate-900 dark:text-white font-semibold border-l-4 border-primary rounded-l-none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex">
+<aside class="w-64 fixed h-full bg-sidebar-light dark:bg-sidebar-dark border-r border-slate-200 dark:border-slate-800 flex flex-col z-50">
+<div class="p-6">
+<div class="flex items-center gap-2 mb-8">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-900 font-bold">query_stats</span>
+</div>
+<span class="text-xl font-bold tracking-tight">DengueTrack</span>
+</div>
+<nav class="space-y-1">
+<a class="nav-item" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span>Home</span>
+</a>
+<a class="nav-item" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span>Check-in</span>
+</a>
+<a class="nav-item" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+<a class="nav-item active" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span>Consult Doctor</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6 border-t border-slate-200 dark:border-slate-800">
+<a class="nav-item text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<div class="flex-1 ml-64">
+<div class="max-w-6xl mx-auto px-8 py-8">
+<header class="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div>
+<div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-2">
+<span>Dashboard</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-primary font-medium">Appointments Hub</span>
+</div>
+<h1 class="text-3xl font-bold tracking-tight">Appointments Hub</h1>
+<p class="mt-1 text-slate-600 dark:text-slate-400">Welcome to your central telemedicine workspace.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2.5 text-sm font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-sm hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg">sync</span>
+                        Refresh
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2.5 text-sm font-medium bg-primary text-slate-900 rounded-lg shadow-sm hover:opacity-90 transition-opacity font-bold">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                        New Booking
+                    </button>
+</div>
+</header>
+<main class="grid gap-6">
+<div class="flex items-center justify-between mb-2">
+<h2 class="text-lg font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">event_upcoming</span>
+                        Upcoming Meetings
+                    </h2>
+<span class="text-xs font-medium bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">3 Scheduled</span>
+</div>
+<div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-xl border-2 border-primary shadow-xl p-6">
+<div class="absolute top-0 right-0 bg-primary text-slate-900 text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-bl-xl">
+                        Starting Soon
+                    </div>
+<div class="flex flex-col lg:flex-row gap-8 items-start lg:items-center">
+<div class="relative">
+<img alt="Doctor Portrait" class="w-24 h-24 rounded-full object-cover border-4 border-primary/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv3iFTjhDpIY-_rIeKQWTYEZvNdtqBHo_gIf1CWew-sst8X-QCTsv3WPIxcRoflhJv6Aom0mapI6svgg7LcqgZGP07lZeQCVBINpFyw_gZnT9nQ7nVpaTL0EsG32AzkzXgWBx-eX5DNVg1kI3UeoN9PLbZUC5SufmjYYkJXBT0YtzSmrWzwREtvALcgZ32y3OmytdY50m8dtUPCtVe7EgPnX_OMPznjdXCDBAop8Jxa6fNddeU-wMwkLqQGixrZqa5M5RT8z6JWg"/>
+<div class="absolute bottom-1 right-1 w-5 h-5 bg-green-500 border-2 border-white dark:border-slate-900 rounded-full"></div>
+</div>
+<div class="flex-grow space-y-3">
+<div class="flex flex-wrap items-center gap-3">
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
+                                    Confirmed
+                                </span>
+<span class="text-xs text-slate-500 flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-sm">videocam</span>
+                                    High Priority Consultation
+                                </span>
+</div>
+<div>
+<h3 class="text-2xl font-bold">Dr. Jonathan Aris</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm">Infectious Disease Specialist (Dengue Management)</p>
+</div>
+<div class="flex flex-wrap gap-6 pt-1">
+<div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined text-primary">calendar_today</span>
+<span class="text-sm font-semibold">Today, Oct 24</span>
+</div>
+<div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<span class="text-sm font-semibold">10:30 AM - 11:00 AM (In 5 mins)</span>
+</div>
+</div>
+</div>
+<div class="w-full lg:w-auto">
+<button class="w-full lg:w-auto flex items-center justify-center gap-3 px-10 py-4 bg-primary text-slate-900 font-bold rounded-xl hover:scale-[1.03] active:scale-[0.98] transition-all shadow-[0_10px_20px_-5px_rgba(19,236,91,0.4)]">
+<img alt="Meet Icon" class="w-6 h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABxs2uBPJNeIKvWy5AvT3sMdMUx4G9jMbnqn72dJlwX7Ra47gmb3drUU23T0J8pxjXqjDHvMJhvLK39pXyzkpNbesPgiEf8kG6U3t2tT4GlKEUNqiimQq1X0kiEzOu8pDIshVkk9LFkprVNmnV_6lXApHGn6hfGZadWYv1XS5f2ES6rcD4_gIya3iwBxLVwMvG_UnRoeA7uqJ8WEfxZsilURM3RKB_j4VEpJMorz25P2QD5W1RII_z6c1Qe_Rx1BboHvD2L9AZHA"/>
+                                Join Meeting Now
+                            </button>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+<div class="flex flex-col lg:flex-row gap-8 items-start lg:items-center">
+<div class="flex-shrink-0">
+<img alt="Doctor Portrait" class="w-20 h-20 rounded-full object-cover border-4 border-slate-100 dark:border-slate-800" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzru27mAMfo5lQGGY_xXYFYf0qGZ4D0Edo6bdWtFZo-51Hr992AQJlGFw1f9GVoYP8lFHDFW707P2NMVDQS1DtfpdMQ7QnbbQ99fICV88bLqYtj5d2Pc8aAi83tyLrckY56dRthrCvQlzpFTouhz9buEeo4rGXNp_Zcz8NGdgx2UfRxBQKKhmVWusC-ppop_1sbnjYBMOrRGHF_E59_eky2xb0-QzMbOzRB1dERQJK1h4AeVQmcirs8wJT1YBFyRZnVN781fh9iQ"/>
+</div>
+<div class="flex-grow space-y-2">
+<div class="flex flex-wrap items-center gap-3">
+<span class="px-3 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">
+                                    Confirmed
+                                </span>
+<span class="text-xs text-slate-500 flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-sm">description</span>
+                                    Lab Result Review
+                                </span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white">Dr. Sarah Chen</h3>
+<p class="text-slate-500 text-sm">General Practitioner</p>
+<div class="flex flex-wrap gap-6 mt-2 opacity-75">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-sm">calendar_month</span>
+<span class="text-sm">Thursday, Oct 26</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-sm">timer</span>
+<span class="text-sm">02:00 PM - 02:20 PM</span>
+</div>
+</div>
+</div>
+<div class="w-full lg:w-auto group relative">
+<button class="w-full lg:w-auto flex items-center justify-center gap-2 px-8 py-3 bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed border border-slate-200 dark:border-slate-700 font-bold rounded-lg transition-colors" disabled="">
+<span class="material-symbols-outlined">videocam_off</span>
+                                Join Meeting
+                            </button>
+<div class="invisible group-hover:visible absolute bottom-full right-0 mb-3 w-56 p-3 bg-slate-800 text-white text-[10px] rounded-lg text-center shadow-xl z-10">
+<div class="font-bold mb-1">Link not yet active</div>
+                                Accessible 10 minutes before session.
+                                <div class="absolute top-full right-10 border-8 border-transparent border-t-slate-800"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-amber-400 shadow-sm p-6">
+<div class="flex flex-col lg:flex-row gap-8 items-start lg:items-center">
+<div class="flex-shrink-0">
+<div class="w-20 h-20 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center border-4 border-white dark:border-slate-900">
+<span class="material-symbols-outlined text-4xl text-slate-300">person</span>
+</div>
+</div>
+<div class="flex-grow space-y-2">
+<div class="flex flex-wrap items-center gap-3">
+<span class="px-3 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 uppercase tracking-wide">
+                                    Waiting for Doctor Approval
+                                </span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white">Dr. Michael Foster</h3>
+<p class="text-slate-500 text-sm">Pediatric Infectious Specialist</p>
+<div class="flex flex-wrap gap-6 mt-2 opacity-75">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-sm">calendar_month</span>
+<span class="text-sm">Saturday, Oct 28</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-sm">schedule</span>
+<span class="text-sm">09:15 AM - 09:45 AM</span>
+</div>
+</div>
+</div>
+<div class="w-full lg:w-auto">
+<button class="w-full lg:w-auto flex items-center justify-center gap-2 px-8 py-3 bg-slate-50 dark:bg-slate-900/50 text-slate-400 border border-slate-100 dark:border-slate-800 font-bold rounded-lg cursor-wait" disabled="">
+<span class="material-symbols-outlined animate-pulse">hourglass_top</span>
+                                Pending
+                            </button>
+</div>
+</div>
+</div>
+<div class="mt-10 p-10 bg-gradient-to-br from-white to-slate-50 dark:from-slate-900 dark:to-background-dark border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl text-center">
+<div class="max-w-xl mx-auto">
+<div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">support_agent</span>
+</div>
+<h4 class="text-xl font-bold mb-3">Need assistance with your meeting?</h4>
+<p class="text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">If you're having technical difficulties joining your call or need to reschedule, our clinical support team is available 24/7 to assist you.</p>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-slate-900 dark:text-white font-bold hover:text-primary flex items-center gap-2 group transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">help_center</span>
+<span>Help Center</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<a class="text-slate-900 dark:text-white font-bold hover:text-primary flex items-center gap-2 group transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">forum</span>
+<span>Live Chat Support</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-20 py-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-slate-400 uppercase tracking-widest">
+<p>© 2023 DengueTrack Telemedicine System</p>
+<div class="flex gap-8">
+<a class="hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="hover:text-primary transition-colors" href="#">Clinical Terms</a>
+</div>
+</footer>
+</div>
+</div>
+
+</body></html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Secure Payment - DengueCare</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="assets/scripts/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style type="text/tailwindcss">
+        .sidebar-active {
+            @apply bg-primary/10 text-primary border-r-4 border-primary;
+        }
+    </style>
+</head>
+
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 min-h-screen">
+
+    <!-- Sidebar Navigation -->
+    <aside
+        class="fixed left-0 top-0 h-full w-64 bg-white dark:bg-background-dark border-r border-primary/10 shadow-sm z-50 hidden lg:block">
+        <div class="p-6 flex items-center gap-2 mb-8">
+            <div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+                <span class="material-icons text-white text-xl">health_and_safety</span>
+            </div>
+            <span class="font-bold text-xl tracking-tight">DengueGuard</span>
+        </div>
+        <nav class="px-4 space-y-2">
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors"
+                href="dashboard_overview.html">
+                <span class="material-icons">home</span>
+                <span>Home</span>
+            </a>
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors"
+                href="daily_checkin.html">
+                <span class="material-icons">fact_check</span>
+                <span>Check-in</span>
+            </a>
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-primary text-white font-medium"
+                href="dengue_episodes.html">
+                <span class="material-icons">coronavirus</span>
+                <span>Dengue Episodes</span>
+            </a>
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors"
+                href="history_episodes.html">
+                <span class="material-icons">history</span>
+                <span>History</span>
+            </a>
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-primary text-white font-medium"
+                href="consult_doctor.html">
+                <span class="material-icons">medical_services</span>
+                <span>Consult Doctor</span>
+            </a>
+        </nav>
+        <div class="absolute bottom-8 w-full px-4">
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors"
+                href="index.html">
+                <span class="material-icons">logout</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <header
+        class="lg:hidden flex justify-between items-center p-4 bg-white dark:bg-background-dark border-b border-gray-200 dark:border-gray-800 sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+                <span class="material-icons text-white text-xl">health_and_safety</span>
+            </div>
+            <span class="font-bold text-xl tracking-tight">DengueGuard</span>
+        </div>
+        <button class="p-2 text-slate-600 dark:text-slate-300">
+            <span class="material-icons">menu</span>
+        </button>
+    </header>
+
+    <main class="lg:ml-64 p-8 lg:p-12 mb-24 lg:mb-0">
+        <!-- Breadcrumb & Back -->
+        <div class="mb-8 flex items-center gap-4">
+            <a href="consult_doctor_profile.html"
+                class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 transition-colors">
+                <span class="material-icons text-slate-500">arrow_back</span>
+            </a>
+            <nav
+                class="flex items-center text-xs text-slate-500 dark:text-slate-400 uppercase tracking-widest font-semibold">
+                <a href="consult_doctor.html" class="hover:text-primary">Telemedicine</a>
+                <span class="material-icons text-[12px] mx-2">chevron_right</span>
+                <a href="consult_doctor_profile.html" class="hover:text-primary">Dr. Arshad</a>
+                <span class="material-icons text-[12px] mx-2">chevron_right</span>
+                <span class="text-primary">Secure Payment</span>
+            </nav>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Payment Methods -->
+            <div class="lg:col-span-8 space-y-6">
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <div class="p-6 border-b border-slate-100 dark:border-slate-800">
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <span class="material-icons text-primary">payment</span> Payment Method
+                        </h2>
+                    </div>
+
+                    <div class="p-6 space-y-4">
+                        <!-- Mobile Banking Mobile -->
+                        <label class="block relative cursor-pointer">
+                            <input type="radio" name="payment_method" value="bkash" class="peer sr-only" checked>
+                            <div
+                                class="flex items-center justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary/50 peer-checked:border-primary peer-checked:bg-primary/5 transition-all">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-12 h-12 rounded-lg bg-pink-600 flex items-center justify-center text-white font-bold text-xs">
+                                        bKash
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 dark:text-white">bKash Mobile Banking</p>
+                                        <p class="text-xs text-slate-500">Pay securely with your personal bKash account
+                                        </p>
+                                    </div>
+                                </div>
+                                <div
+                                    class="w-5 h-5 rounded-full border-2 border-slate-300 peer-checked:border-primary peer-checked:bg-primary transition-all">
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- Nagad -->
+                        <label class="block relative cursor-pointer">
+                            <input type="radio" name="payment_method" value="nagad" class="peer sr-only">
+                            <div
+                                class="flex items-center justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary/50 peer-checked:border-primary peer-checked:bg-primary/5 transition-all">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-12 h-12 rounded-lg bg-orange-600 flex items-center justify-center text-white font-bold text-xs">
+                                        Nagad
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 dark:text-white">Nagad Information</p>
+                                        <p class="text-xs text-slate-500">Fast payment via Nagad</p>
+                                    </div>
+                                </div>
+                                <div
+                                    class="w-5 h-5 rounded-full border-2 border-slate-300 peer-checked:border-primary peer-checked:bg-primary transition-all">
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- Card -->
+                        <label class="block relative cursor-pointer">
+                            <input type="radio" name="payment_method" value="card" class="peer sr-only">
+                            <div
+                                class="flex items-center justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary/50 peer-checked:border-primary peer-checked:bg-primary/5 transition-all">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-12 h-12 rounded-lg bg-slate-900 dark:bg-slate-700 flex items-center justify-center text-white font-bold text-xs">
+                                        <span class="material-icons">credit_card</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 dark:text-white">Credit / Debit Card</p>
+                                        <p class="text-xs text-slate-500">Visa, Mastercard, Amex</p>
+                                    </div>
+                                </div>
+                                <div
+                                    class="w-5 h-5 rounded-full border-2 border-slate-300 peer-checked:border-primary peer-checked:bg-primary transition-all">
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Security Badge -->
+                <div class="flex items-center justify-center gap-2 text-slate-400 text-xs">
+                    <span class="material-icons text-sm">lock</span>
+                    Payments are SSL encrypted and secured.
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:col-span-4 space-y-6">
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden sticky top-24">
+                    <div class="p-6 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-700">
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white">Order Summary</h3>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-start gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+                            <img alt="Doctor" class="w-12 h-12 rounded-lg object-cover"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC-M_cZFyZISMJTAVS8SBnf1A0y9yEJvL3_EfjuaIDkUkVUyo6mBHkwFSHt88eAS5Ce9RkYm305eatso0vuD2mcBI2pbYZN3bLKhbu6dqSaedJFoeedCsG_JqrJF15sKKggMVtyUCxXi7VrjteGNHN7OB2ONJI01SKAmKNT7fSQMj16g7ssrBgsFKM7s_kWvO1G6hG8peDtRR8dbAyO14UIRd2CDwlDzWOtEJL3dyLEpRaDFY4762xLUjoBk3rUPOXuTAWEgGlCA" />
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white">Dr. Arshad Khan</h4>
+                                <p class="text-xs text-slate-500">Infectious Disease Specialist</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Date</span>
+                                <span class="font-medium text-slate-900 dark:text-white">Oct 8, 2023</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Time</span>
+                                <span class="font-medium text-slate-900 dark:text-white">09:30 AM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Type</span>
+                                <span class="font-medium text-slate-900 dark:text-white">Video Consultation</span>
+                            </div>
+                        </div>
+
+                        <div
+                            class="border-t border-slate-100 dark:border-slate-800 pt-4 flex justify-between items-end">
+                            <span class="text-sm font-bold text-slate-500">Total Fee</span>
+                            <span class="text-2xl font-bold text-primary">৳600</span>
+                        </div>
+
+                        <button onclick="window.location.href='consult_appointments.html'"
+                            class="w-full bg-primary text-slate-900 font-bold py-3.5 rounded-xl shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all active:scale-[0.98] flex items-center justify-center gap-2 mt-4">
+                            <span class="material-icons">lock</span>
+                            Pay & Confirm
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/scripts/main.js"></script>
+</body>
+
+</html>

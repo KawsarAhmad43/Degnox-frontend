@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Dr. Arshad Khan - DengueCare</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="assets/scripts/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style type="text/tailwindcss">
+        .sidebar-active {
+            @apply bg-primary/10 text-primary border-r-4 border-primary;
+        }
+    </style>
+</head>
+
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 min-h-screen">
+
+    <!-- Sidebar Navigation -->
+    <aside
+        class="fixed left-0 top-0 h-full w-64 bg-white dark:bg-background-dark border-r border-primary/10 shadow-sm z-50 hidden lg:block">
+        <div class="p-6 flex items-center gap-2 mb-8">
+            <div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+                <span class="material-icons text-white text-xl">health_and_safety</span>
+            </div>
+            <span class="font-bold text-xl tracking-tight">DengueGuard</span>
+        </div>
+        <nav class="px-4 space-y-2">
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors"
+                href="dashboard_overview.html">
+                <span class="material-icons">home</span>
+                <span>Home</span>
+            </a>
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors"
+                href="daily_checkin.html">
+                <span class="material-icons">fact_check</span>
+                <span>Check-in</span>
+            </a>
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-primary text-white font-medium"
+                href="dengue_episodes.html">
+                <span class="material-icons">coronavirus</span>
+                <span>Dengue Episodes</span>
+            </a>
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors"
+                href="history_episodes.html">
+                <span class="material-icons">history</span>
+                <span>History</span>
+            </a>
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-primary text-white font-medium"
+                href="consult_doctor.html">
+                <span class="material-icons">medical_services</span>
+                <span>Consult Doctor</span>
+            </a>
+        </nav>
+        <div class="absolute bottom-8 w-full px-4">
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors"
+                href="index.html">
+                <span class="material-icons">logout</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <header
+        class="lg:hidden flex justify-between items-center p-4 bg-white dark:bg-background-dark border-b border-gray-200 dark:border-gray-800 sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+                <span class="material-icons text-white text-xl">health_and_safety</span>
+            </div>
+            <span class="font-bold text-xl tracking-tight">DengueGuard</span>
+        </div>
+        <button class="p-2 text-slate-600 dark:text-slate-300">
+            <span class="material-icons">menu</span>
+        </button>
+    </header>
+
+    <main class="lg:ml-64 p-8 lg:p-12 pb-32">
+        <!-- Breadcrumb & Back -->
+        <div class="mb-8 flex items-center gap-4">
+            <a href="consult_doctor.html"
+                class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 transition-colors">
+                <span class="material-icons text-slate-500">arrow_back</span>
+            </a>
+            <nav
+                class="flex items-center text-xs text-slate-500 dark:text-slate-400 uppercase tracking-widest font-semibold">
+                <a href="consult_doctor.html" class="hover:text-primary">Consult Doctor</a>
+                <span class="material-icons text-[12px] mx-2">chevron_right</span>
+                <span class="text-primary">Doctor Profile & Schedule</span>
+            </nav>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+            <!-- Doctor Info -->
+            <div class="xl:col-span-5 space-y-6">
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-start gap-6">
+                            <div class="relative flex-shrink-0">
+                                <img alt="Doctor Portrait"
+                                    class="w-24 h-24 rounded-2xl object-cover ring-4 ring-primary/10"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC-M_cZFyZISMJTAVS8SBnf1A0y9yEJvL3_EfjuaIDkUkVUyo6mBHkwFSHt88eAS5Ce9RkYm305eatso0vuD2mcBI2pbYZN3bLKhbu6dqSaedJFoeedCsG_JqrJF15sKKggMVtyUCxXi7VrjteGNHN7OB2ONJI01SKAmKNT7fSQMj16g7ssrBgsFKM7s_kWvO1G6hG8peDtRR8dbAyO14UIRd2CDwlDzWOtEJL3dyLEpRaDFY4762xLUjoBk3rUPOXuTAWEgGlCA" />
+                                <div class="absolute -bottom-1 -right-1 bg-primary text-white rounded-full p-1 border-2 border-white dark:border-slate-900"
+                                    title="Verified Professional">
+                                    <span class="material-icons text-[10px] block font-bold">check</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-slate-900 dark:text-white leading-tight">Dr. Arshad
+                                    Khan</h1>
+                                <p class="text-primary text-sm font-semibold">MBBS, FCPS (Internal Medicine)</p>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Infectious Disease Specialist
+                                </p>
+                                <div class="flex items-center gap-1 mt-2 text-yellow-500">
+                                    <span class="material-icons text-xs">star</span>
+                                    <span class="material-icons text-xs">star</span>
+                                    <span class="material-icons text-xs">star</span>
+                                    <span class="material-icons text-xs">star</span>
+                                    <span class="material-icons text-xs">star_half</span>
+                                    <span
+                                        class="text-slate-400 dark:text-slate-500 text-[10px] ml-1 font-bold uppercase">(120+
+                                        Reviews)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8 space-y-6">
+                            <div>
+                                <h3
+                                    class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-2 uppercase tracking-wide">
+                                    <span class="material-symbols-outlined text-primary text-lg">info</span> About
+                                    Specialist
+                                </h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                                    Specializing in tropical diseases with over 12 years of experience. Dr. Arshad has
+                                    been at the forefront of Dengue management protocols, focusing on early detection
+                                    and critical care.
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 border-t border-slate-100 dark:border-slate-800 pt-6">
+                                <div>
+                                    <h3
+                                        class="text-[11px] font-bold text-slate-400 dark:text-slate-500 flex items-center gap-2 mb-2 uppercase tracking-widest">
+                                        Education
+                                    </h3>
+                                    <ul class="text-sm text-slate-700 dark:text-slate-300 font-medium space-y-1">
+                                        <li>Dhaka Medical College</li>
+                                        <li>FCPS (Medicine)</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h3
+                                        class="text-[11px] font-bold text-slate-400 dark:text-slate-500 flex items-center gap-2 mb-2 uppercase tracking-widest">
+                                        Languages
+                                    </h3>
+                                    <p class="text-sm text-slate-700 dark:text-slate-300 font-medium">Bengali, English,
+                                        Hindi</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schedule Selection -->
+            <div class="xl:col-span-7 space-y-6">
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Select Appointment Date</h2>
+                            <p class="text-xs text-slate-500 mt-1">Choose your preferred date for video consultation</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button class="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-500">
+                                <span class="material-icons">chevron_left</span>
+                            </button>
+                            <span class="font-bold text-sm text-slate-900 dark:text-white">October 2023</span>
+                            <button class="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-500">
+                                <span class="material-icons">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-2 text-center mb-2">
+                        <div class="text-[10px] font-bold text-slate-400 uppercase">Sun</div>
+                        <div class="text-[10px] font-bold text-slate-400 uppercase">Mon</div>
+                        <div class="text-[10px] font-bold text-slate-400 uppercase">Tue</div>
+                        <div class="text-[10px] font-bold text-slate-400 uppercase">Wed</div>
+                        <div class="text-[10px] font-bold text-slate-400 uppercase">Thu</div>
+                        <div class="text-[10px] font-bold text-slate-400 uppercase">Fri</div>
+                        <div class="text-[10px] font-bold text-slate-400 uppercase">Sat</div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-2">
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-slate-300 text-sm cursor-not-allowed">24</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-slate-300 text-sm cursor-not-allowed">25</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-slate-300 text-sm cursor-not-allowed">26</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-slate-300 text-sm cursor-not-allowed">27</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-slate-300 text-sm cursor-not-allowed">28</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-slate-300 text-sm cursor-not-allowed">29</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-slate-300 text-sm cursor-not-allowed">30</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-sm hover:bg-primary/10 hover:text-primary transition-all font-semibold">1</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-sm hover:bg-primary/10 hover:text-primary transition-all font-semibold">2</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-sm hover:bg-primary/10 hover:text-primary transition-all font-semibold">3</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-sm hover:bg-primary/10 hover:text-primary transition-all font-semibold">4</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-sm hover:bg-primary/10 hover:text-primary transition-all font-semibold">5</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-sm hover:bg-primary/10 hover:text-primary transition-all font-semibold">6</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-sm hover:bg-primary/10 hover:text-primary transition-all font-semibold">7</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-sm bg-primary text-white font-bold ring-4 ring-primary/20">8</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-sm hover:bg-primary/10 hover:text-primary transition-all font-semibold">9</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-sm hover:bg-primary/10 hover:text-primary transition-all font-semibold">10</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-sm hover:bg-primary/10 hover:text-primary transition-all font-semibold">11</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-sm hover:bg-primary/10 hover:text-primary transition-all font-semibold">12</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-sm hover:bg-primary/10 hover:text-primary transition-all font-semibold">13</button>
+                        <button
+                            class="aspect-square flex items-center justify-center rounded-lg text-sm hover:bg-primary/10 hover:text-primary transition-all font-semibold">14</button>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-6">Available Slots</h2>
+                    <div class="space-y-6">
+                        <div>
+                            <h4
+                                class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">wb_sunny</span> Morning Session
+                            </h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                                <button
+                                    class="py-2.5 px-3 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold hover:border-primary hover:text-primary transition-all bg-slate-50 dark:bg-slate-800/50">09:00
+                                    AM</button>
+                                <button
+                                    class="py-2.5 px-3 rounded-lg border-2 border-primary bg-primary/5 text-primary text-xs font-bold">09:30
+                                    AM</button>
+                                <button
+                                    class="py-2.5 px-3 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold hover:border-primary hover:text-primary transition-all bg-slate-50 dark:bg-slate-800/50">10:00
+                                    AM</button>
+                                <button
+                                    class="py-2.5 px-3 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold opacity-40 cursor-not-allowed bg-slate-100 dark:bg-slate-800 line-through">10:30
+                                    AM</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4
+                                class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">light_mode</span> Afternoon Session
+                            </h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                                <button
+                                    class="py-2.5 px-3 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold hover:border-primary hover:text-primary transition-all bg-slate-50 dark:bg-slate-800/50">01:00
+                                    PM</button>
+                                <button
+                                    class="py-2.5 px-3 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold hover:border-primary hover:text-primary transition-all bg-slate-50 dark:bg-slate-800/50">01:30
+                                    PM</button>
+                                <button
+                                    class="py-2.5 px-3 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold hover:border-primary hover:text-primary transition-all bg-slate-50 dark:bg-slate-800/50">02:00
+                                    PM</button>
+                                <button
+                                    class="py-2.5 px-3 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold hover:border-primary hover:text-primary transition-all bg-slate-50 dark:bg-slate-800/50">03:30
+                                    PM</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spacer for fixed footer -->
+        <div class="h-32 w-full"></div>
+
+        <!-- Sticky Footer -->
+        <div
+            class="fixed bottom-0 left-0 lg:left-64 right-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-t border-slate-200 dark:border-slate-800 p-4 z-40">
+            <div class="max-w-6xl mx-auto flex items-center justify-between">
+                <div class="flex items-center gap-10">
+                    <div class="flex flex-col">
+                        <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Appointment
+                            Date</span>
+                        <span class="text-sm text-slate-900 dark:text-white font-bold">Oct 8, 2023 • 09:30 AM</span>
+                    </div>
+                    <div class="w-px h-8 bg-slate-200 dark:bg-slate-800"></div>
+                    <div class="flex flex-col">
+                        <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Consultation
+                            Fee</span>
+                        <span class="text-xl font-bold text-primary">৳600</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="consult_doctor.html"
+                        class="px-6 py-2.5 text-slate-600 dark:text-slate-400 font-bold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all hidden md:block">
+                        Cancel
+                    </a>
+                    <a href="consult_payment.html"
+                        class="px-8 py-3 bg-primary text-white font-bold text-sm rounded-lg shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all active:scale-[0.98] flex items-center gap-2">
+                        <span>Proceed to Confirmation</span>
+                        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/scripts/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="assets/scripts/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Health Assessment - Medical History</title>
+</head>
+
+<body
+    class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+    <!-- Navigation / Header -->
+    <header class="w-full max-w-5xl mx-auto p-6 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                <span class="material-icons text-white">health_and_safety</span>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight">DengueCare</h1>
+        </div>
+        <div class="text-sm font-medium text-slate-500 dark:text-slate-400">
+            Step 2 of 2
+        </div>
+    </header>
+    <!-- Progress Bar -->
+    <div class="w-full max-w-5xl mx-auto px-6 mb-8">
+        <div class="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+            <div class="bg-primary h-full w-full"></div>
+        </div>
+    </div>
+    <!-- Main Content -->
+    <main class="flex-grow w-full max-w-5xl mx-auto px-6 pb-24">
+        <div class="mb-10 text-center lg:text-left">
+            <h2 class="text-3xl font-bold mb-3">Medical History &amp; Analysis</h2>
+            <p class="text-slate-600 dark:text-slate-400 max-w-2xl">
+                Please select any pre-existing conditions you currently have. These factors are critical for an accurate
+                clinical risk assessment.
+            </p>
+        </div>
+        <!-- Selection Grid -->
+        <form action="analysis_result_safe.html">
+            <!-- Dengue History Section -->
+            <div class="mb-8 p-6 bg-white dark:bg-slate-900 rounded-xl border-2 border-slate-200 dark:border-slate-800">
+                <h3 class="font-bold text-lg mb-4">Dengue History</h3>
+                <div class="flex flex-col gap-4">
+                    <p class="text-slate-600 dark:text-slate-300 text-sm">Have you been infected with Dengue before?</p>
+                    <div class="flex gap-6">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="dengue_history" value="no" class="peer form-radio text-primary" checked onclick="document.getElementById('history_count').classList.add('hidden')">
+                            <span class="font-medium">No</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="dengue_history" value="yes" class="peer form-radio text-primary" onclick="document.getElementById('history_count').classList.remove('hidden')">
+                            <span class="font-medium">Yes</span>
+                        </label>
+                    </div>
+                    <!-- Conditional Count -->
+                    <div id="history_count" class="hidden mt-2 animate-fade-in">
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-2">How many times?</p>
+                        <select class="form-select w-full max-w-xs rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-800">
+                            <option value="1">1 Time</option>
+                            <option value="2">2 Times</option>
+                            <option value="3">3 Times</option>
+                            <option value="4+">4+ Times</option>
+                            <option value="unknown">I don't remember</option>
+                        </select>
+                        <p class="text-xs text-amber-600 mt-2 flex items-center gap-1">
+                            <span class="material-icons text-sm">info</span>
+                            Previous infection increases risk of severe Dengue.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+                <!-- Pregnancy Tile -->
+                <label class="relative group cursor-pointer">
+                    <input class="peer sr-only" name="condition" type="checkbox" value="pregnancy" />
+                    <div
+                        class="h-full p-6 border-2 border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 peer-checked:border-primary peer-checked:bg-primary/5 transition-all duration-200 hover:border-primary/50 flex flex-col items-center text-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                            <span
+                                class="material-icons text-slate-600 dark:text-slate-400 group-hover:text-primary">pregnant_woman</span>
+                        </div>
+                        <div>
+                            <span class="block font-semibold text-lg">Pregnancy</span>
+                            <p class="text-sm text-slate-500">Requires specific clinical pathways</p>
+                        </div>
+                        <div class="absolute top-4 right-4 opacity-0 peer-checked:opacity-100 transition-opacity">
+                            <span class="material-icons text-primary">check_circle</span>
+                        </div>
+                    </div>
+                </label>
+                <!-- Diabetes Tile -->
+                <label class="relative group cursor-pointer">
+                    <input class="peer sr-only" name="condition" type="checkbox" value="diabetes" />
+                    <div
+                        class="h-full p-6 border-2 border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 peer-checked:border-primary peer-checked:bg-primary/5 transition-all duration-200 hover:border-primary/50 flex flex-col items-center text-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                            <span
+                                class="material-icons text-slate-600 dark:text-slate-400 group-hover:text-primary">water_drop</span>
+                        </div>
+                        <div>
+                            <span class="block font-semibold text-lg">Diabetes</span>
+                            <p class="text-sm text-slate-500">Impacts fluid management needs</p>
+                        </div>
+                        <div class="absolute top-4 right-4 opacity-0 peer-checked:opacity-100 transition-opacity">
+                            <span class="material-icons text-primary">check_circle</span>
+                        </div>
+                    </div>
+                </label>
+                <!-- Kidney Disease Tile -->
+                <label class="relative group cursor-pointer">
+                    <input class="peer sr-only" name="condition" type="checkbox" value="kidney" />
+                    <div
+                        class="h-full p-6 border-2 border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 peer-checked:border-primary peer-checked:bg-primary/5 transition-all duration-200 hover:border-primary/50 flex flex-col items-center text-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                            <span
+                                class="material-icons text-slate-600 dark:text-slate-400 group-hover:text-primary">sanitizer</span>
+                        </div>
+                        <div>
+                            <span class="block font-semibold text-lg">Kidney Disease</span>
+                            <p class="text-sm text-slate-500">Affects metabolic processing</p>
+                        </div>
+                        <div class="absolute top-4 right-4 opacity-0 peer-checked:opacity-100 transition-opacity">
+                            <span class="material-icons text-primary">check_circle</span>
+                        </div>
+                    </div>
+                </label>
+                <!-- Hypertension Tile -->
+                <label class="relative group cursor-pointer">
+                    <input class="peer sr-only" name="condition" type="checkbox" value="hypertension" />
+                    <div
+                        class="h-full p-6 border-2 border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 peer-checked:border-primary peer-checked:bg-primary/5 transition-all duration-200 hover:border-primary/50 flex flex-col items-center text-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                            <span
+                                class="material-icons text-slate-600 dark:text-slate-400 group-hover:text-primary">speed</span>
+                        </div>
+                        <div>
+                            <span class="block font-semibold text-lg">Hypertension</span>
+                            <p class="text-sm text-slate-500">Blood pressure monitoring required</p>
+                        </div>
+                        <div class="absolute top-4 right-4 opacity-0 peer-checked:opacity-100 transition-opacity">
+                            <span class="material-icons text-primary">check_circle</span>
+                        </div>
+                    </div>
+                </label>
+                <!-- Heart Failure Tile -->
+                <label class="relative group cursor-pointer">
+                    <input class="peer sr-only" name="condition" type="checkbox" value="heart" />
+                    <div
+                        class="h-full p-6 border-2 border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 peer-checked:border-primary peer-checked:bg-primary/5 transition-all duration-200 hover:border-primary/50 flex flex-col items-center text-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                            <span
+                                class="material-icons text-slate-600 dark:text-slate-400 group-hover:text-primary">favorite</span>
+                        </div>
+                        <div>
+                            <span class="block font-semibold text-lg">Heart Disease</span>
+                            <p class="text-sm text-slate-500">Critical factor for viral stress</p>
+                        </div>
+                        <div class="absolute top-4 right-4 opacity-0 peer-checked:opacity-100 transition-opacity">
+                            <span class="material-icons text-primary">check_circle</span>
+                        </div>
+                    </div>
+                </label>
+                <!-- None Tile -->
+                <label class="relative group cursor-pointer">
+                    <input class="peer sr-only" name="condition" type="checkbox" value="none" />
+                    <div
+                        class="h-full p-6 border-2 border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 peer-checked:border-primary peer-checked:bg-primary/5 transition-all duration-200 hover:border-primary/50 flex flex-col items-center text-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                            <span
+                                class="material-icons text-slate-600 dark:text-slate-400 group-hover:text-primary">block</span>
+                        </div>
+                        <div>
+                            <span class="block font-semibold text-lg">None of the above</span>
+                            <p class="text-sm text-slate-500">No known chronic conditions</p>
+                        </div>
+                        <div class="absolute top-4 right-4 opacity-0 peer-checked:opacity-100 transition-opacity">
+                            <span class="material-icons text-primary">check_circle</span>
+                        </div>
+                    </div>
+                </label>
+            </div>
+            <div class="bg-primary/10 border border-primary/20 p-4 rounded-lg mb-12 flex gap-4 items-start">
+                <span class="material-icons text-primary mt-0.5">verified_user</span>
+                <p class="text-sm text-slate-700 dark:text-slate-300">
+                    Your medical data is encrypted and processed according to healthcare privacy standards. Only
+                    relevant clinical indicators are used for this assessment.
+                </p>
+            </div>
+            <!-- Action Button -->
+            <div class="flex flex-col items-center gap-4">
+                <button
+                    class="w-full max-w-md bg-primary hover:bg-primary/90 text-background-dark font-bold py-4 px-8 rounded-xl shadow-lg shadow-primary/20 transition-all active:scale-95 flex items-center justify-center gap-2">
+                    <span>ANALYZE RESULTS</span>
+                    <span class="material-icons">analytics</span>
+                </button>
+                <p class="mt-4 text-xs text-slate-400 uppercase tracking-widest">Confidential medical analysis</p>
+            </div>
+        </form>
+
+        <!-- Demo Link for Critical Path -->
+        <div class="mt-8 text-center">
+            <a href="analysis_result_critical.html" class="text-xs text-red-400 hover:text-red-500 hover:underline">
+                (Demo: View Critical Result Scenario)
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-5xl mx-auto p-6 border-t border-slate-200 dark:border-slate-800 mt-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-xs text-slate-400">© 2024 DengueCare Health Assessment Tool. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a class="text-xs text-slate-500 hover:text-primary underline decoration-slate-300" href="#">Privacy
+                    Policy</a>
+                <a class="text-xs text-slate-500 hover:text-primary underline decoration-slate-300" href="#">Emergency
+                    Support</a>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/scripts/main.js"></script>
+</body>
+
+</html>

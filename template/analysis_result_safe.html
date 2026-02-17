@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Analysis Result: Safe / Home Care Advice</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="assets/scripts/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body
+    class="font-display bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
+    <nav class="border-b border-primary/10 bg-white/50 dark:bg-black/20 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+                    <span class="material-icons text-white">health_and_safety</span>
+                </div>
+                <span class="font-bold text-lg tracking-tight">DengueCare</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="text-sm font-medium px-3 py-1 rounded-full border border-primary/20 hover:bg-primary/10 transition-colors">
+                    English / বাংলা
+                </button>
+                <a href="dashboard_overview.html"
+                    class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary/10 transition-colors">
+                    <span class="material-icons text-slate-600 dark:text-slate-300">account_circle</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-4xl mx-auto px-4 py-8 md:py-12">
+        <!-- Status Header Card -->
+        <div
+            class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-primary/20 p-8 mb-8 text-center overflow-hidden relative">
+            <div class="absolute top-0 right-0 p-4 opacity-5">
+                <span class="material-icons text-9xl">check_circle</span>
+            </div>
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/20 mb-4">
+                <span class="material-icons text-primary text-4xl">verified_user</span>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">Safe / Home Rest</h1>
+            <p class="text-xl text-primary font-semibold mb-2">অবস্থা: নিরাপদ / বাড়িতে বিশ্রাম</p>
+            <p class="text-slate-500 dark:text-slate-400 max-w-lg mx-auto">Based on your assessment, your condition is
+                currently stable. You should monitor symptoms at home following the guidelines below.</p>
+        </div>
+        <!-- Recommendations Grid -->
+        <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+            <span class="w-1.5 h-6 bg-primary rounded-full"></span>
+            Key Recommendations (নির্দেশাবলী)
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            <!-- 1. Rest -->
+            <div
+                class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm hover:border-primary/40 transition-all">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                    <span class="material-icons text-primary">bed</span>
+                </div>
+                <h3 class="font-bold text-lg leading-tight mb-1">Rest</h3>
+                <h4 class="text-sm font-medium text-slate-500 mb-3">শারীরিক বিশ্রাম</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Ensure complete physical and mental rest. Avoid
+                    exertion.</p>
+            </div>
+            <!-- 2. Fluids -->
+            <div
+                class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm hover:border-primary/40 transition-all">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                    <span class="material-icons text-primary">water_drop</span>
+                </div>
+                <h3 class="font-bold text-lg leading-tight mb-1">Fluids</h3>
+                <h4 class="text-sm font-medium text-slate-500 mb-3">পর্যাপ্ত পানি পান</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Drink plenty of liquids—water, juices, and soups
+                    frequently.</p>
+            </div>
+            <!-- 3. ORS -->
+            <div
+                class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm hover:border-primary/40 transition-all">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                    <span class="material-icons text-primary">medication</span>
+                </div>
+                <h3 class="font-bold text-lg leading-tight mb-1">ORS</h3>
+                <h4 class="text-sm font-medium text-slate-500 mb-3">ওআরএস (খাবার স্যালাইন)</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Oral Rehydration Salts help maintain electrolyte
+                    balance.</p>
+            </div>
+            <!-- 4. Coconut Water -->
+            <div
+                class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm hover:border-primary/40 transition-all">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                    <span class="material-icons text-primary">spa</span>
+                </div>
+                <h3 class="font-bold text-lg leading-tight mb-1">Coconut Water</h3>
+                <h4 class="text-sm font-medium text-slate-500 mb-3">ডাবের পানি</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-400">A natural way to stay hydrated and energized
+                    during recovery.</p>
+            </div>
+            <!-- 5. Paracetamol Only -->
+            <div
+                class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-red-100 dark:border-red-900/20 shadow-sm hover:border-primary/40 transition-all">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                    <span class="material-icons text-primary">vaccines</span>
+                </div>
+                <h3 class="font-bold text-lg leading-tight mb-1">Paracetamol Only</h3>
+                <h4 class="text-sm font-medium text-slate-500 mb-3">শুধুমাত্র প্যারাসিটামল</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Avoid Ibuprofen/Aspirin as they increase bleeding
+                    risks.</p>
+            </div>
+            <!-- 6. Monitor Daily -->
+            <div
+                class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm hover:border-primary/40 transition-all">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                    <span class="material-icons text-primary">assignment</span>
+                </div>
+                <h3 class="font-bold text-lg leading-tight mb-1">Monitor Daily</h3>
+                <h4 class="text-sm font-medium text-slate-500 mb-3">প্রতিদিন পর্যবেক্ষণ</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Track warning signs and temperature every day.</p>
+            </div>
+        </div>
+        <!-- Call to Action -->
+        <div
+            class="bg-primary/5 dark:bg-primary/10 rounded-2xl p-8 border border-primary/20 flex flex-col items-center text-center">
+            <h3 class="text-xl font-bold mb-2">Track Your Daily Progress</h3>
+            <p class="text-slate-600 dark:text-slate-400 mb-8 max-w-md">Consistency is key to a safe recovery. Start
+                recording your daily symptoms and vital signs to ensure you're on the right track.</p>
+            <a href="dashboard_overview.html"
+                class="bg-primary hover:bg-opacity-90 text-slate-900 font-bold py-4 px-10 rounded-xl shadow-lg shadow-primary/20 transition-all flex flex-col items-center">
+                <span class="text-lg">Start Daily Tracking</span>
+                <span class="text-sm opacity-80 font-medium">দৈনিক ট্র্যাকিং শুরু করুন</span>
+            </a>
+        </div>
+        <!-- Warning Disclaimer -->
+        <div class="mt-12 p-6 bg-slate-100 dark:bg-slate-800/50 rounded-lg flex gap-4 items-start">
+            <span class="material-icons text-amber-500">warning</span>
+            <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Important
+                    Disclaimer / বিশেষ সতর্কবার্তা</p>
+                <p class="text-sm text-slate-600 dark:text-slate-300">This tool is for informational purposes only and
+                    does not replace professional medical advice. If you experience severe abdominal pain, persistent
+                    vomiting, or rapid breathing, seek immediate emergency care.</p>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center">
+            <a href="analysis_result_critical.html" class="text-xs text-red-400 hover:text-red-500 hover:underline">
+                (Demo: View Critical Result Scenario)
+            </a>
+        </div>
+    </main>
+    <footer class="mt-12 py-8 border-t border-slate-200 dark:border-slate-800 text-center">
+        <p class="text-slate-500 text-sm">© 2024 DengueCare Response Initiative. All Rights Reserved.</p>
+    </footer>
+    <script src="assets/scripts/main.js"></script>
+</body>
+
+</html>

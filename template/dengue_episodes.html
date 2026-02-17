@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Dengue Episodes - DengueGuard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="assets/scripts/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style type="text/tailwindcss">
+        .sidebar-active {
+            @apply bg-primary/10 text-primary border-r-4 border-primary;
+        }
+    </style>
+</head>
+
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 min-h-screen">
+
+    <!-- Sidebar Navigation -->
+    <aside
+        class="fixed left-0 top-0 h-full w-64 bg-white dark:bg-background-dark border-r border-primary/10 shadow-sm z-50 hidden lg:block">
+        <div class="p-6 flex items-center gap-2 mb-8">
+            <div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+                <span class="material-icons text-white text-xl">health_and_safety</span>
+            </div>
+            <span class="font-bold text-xl tracking-tight">DengueGuard</span>
+        </div>
+        <nav class="px-4 space-y-2">
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors"
+                href="dashboard_overview.html">
+                <span class="material-icons">home</span>
+                <span>Home</span>
+            </a>
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors"
+                href="daily_checkin.html">
+                <span class="material-icons">fact_check</span>
+                <span>Check-in</span>
+            </a>
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-primary text-white font-medium"
+                href="dengue_episodes.html">
+                <span class="material-icons">coronavirus</span>
+                <span>Dengue Episodes</span>
+            </a>
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors"
+                href="history_episodes.html">
+                <span class="material-icons">history</span>
+                <span>History</span>
+            </a>
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors"
+                href="consult_doctor.html">
+                <span class="material-icons">medical_services</span>
+                <span>Consult Doctor</span>
+            </a>
+        </nav>
+        <div class="absolute bottom-8 w-full px-4">
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors"
+                href="index.html">
+                <span class="material-icons">logout</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <header
+        class="lg:hidden flex justify-between items-center p-4 bg-white dark:bg-background-dark border-b border-gray-200 dark:border-gray-800 sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+                <span class="material-icons text-white text-xl">health_and_safety</span>
+            </div>
+            <span class="font-bold text-xl tracking-tight">DengueGuard</span>
+        </div>
+        <button class="p-2 text-slate-600 dark:text-slate-300">
+            <span class="material-icons">menu</span>
+        </button>
+    </header>
+
+    <main class="lg:ml-64 p-8 lg:p-12 mb-24 lg:mb-0 max-w-7xl mx-auto">
+        <!-- Header -->
+        <header class="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+                <h1 class="text-3xl font-bold tracking-tight">Dengue Episodes</h1>
+                <p class="mt-1 text-slate-600 dark:text-slate-400">Manage your active episodes and track past history.
+                </p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="openCreateModal()"
+                    class="bg-primary text-slate-900 px-6 py-2.5 rounded-lg font-bold shadow-lg shadow-primary/25 hover:opacity-90 transition-all flex items-center gap-2">
+                    <span class="material-icons text-lg">add_circle</span>
+                    New Episode
+                </button>
+            </div>
+        </header>
+
+        <!-- Active Episodes -->
+        <section class="mb-12">
+            <h2 class="text-xl font-bold mb-6 flex items-center gap-2 text-red-600 dark:text-red-400">
+                <span class="material-symbols-outlined text-lg animate-pulse">emergency</span>
+                Active Episode
+            </h2>
+
+            <!-- Active Card -->
+            <a href="dengue_episode_management.html"
+                class="block bg-white dark:bg-slate-900 rounded-xl border-l-4 border-red-500 shadow-md hover:shadow-lg transition-all p-6 relative group overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <span class="material-icons text-6xl text-red-500">coronavirus</span>
+                </div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Dengue - Oct 2023</h3>
+                            <span
+                                class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Ongoing</span>
+                        </div>
+                        <p class="text-slate-500 mb-1">Started: <strong>Oct 18, 2023</strong> (6 Days ago)</p>
+                        <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Last Status: Moderate Fever
+                            (102°F)</p>
+                    </div>
+                    <div class="flex items-center gap-8">
+                        <div class="text-center">
+                            <span class="block text-2xl font-bold text-slate-900 dark:text-white">12</span>
+                            <span class="text-xs text-slate-500 uppercase font-bold tracking-wider">Check-ins</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="block text-2xl font-bold text-slate-900 dark:text-white">2</span>
+                            <span class="text-xs text-slate-500 uppercase font-bold tracking-wider">Reports</span>
+                        </div>
+                        <div
+                            class="bg-slate-50 dark:bg-slate-800 p-3 rounded-full group-hover:bg-primary group-hover:text-white transition-colors">
+                            <span class="material-icons">arrow_forward</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex gap-4">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest self-center">Quick
+                        Actions:</span>
+                    <button class="text-sm font-bold text-primary hover:underline">Log Symptoms</button>
+                    <span class="text-slate-300">|</span>
+                    <button class="text-sm font-bold text-primary hover:underline">Upload Report</button>
+                </div>
+            </a>
+        </section>
+
+        <!-- Past Episodes -->
+        <section>
+            <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-slate-400">history</span>
+                Past Records
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Past Card 1 -->
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 opacity-75 hover:opacity-100 transition-opacity">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg">Viral Fever - Aug 2022</h3>
+                            <p class="text-xs text-slate-500">Aug 12 - Aug 19, 2022</p>
+                        </div>
+                        <span
+                            class="bg-slate-100 dark:bg-slate-800 text-slate-500 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide">Recovered</span>
+                    </div>
+                    <div class="flex items-center justify-between text-sm text-slate-500">
+                        <span>7 Days Duration</span>
+                        <a href="history_episode_details.html"
+                            class="flex items-center gap-1 font-bold text-primary hover:underline">
+                            View Details <span class="material-icons text-sm">chevron_right</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Past Card 2 -->
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 opacity-75 hover:opacity-100 transition-opacity">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg">Dengue - Jul 2021</h3>
+                            <p class="text-xs text-slate-500">Jul 05 - Jul 15, 2021</p>
+                        </div>
+                        <span
+                            class="bg-slate-100 dark:bg-slate-800 text-slate-500 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide">Recovered</span>
+                    </div>
+                    <div class="flex items-center justify-between text-sm text-slate-500">
+                        <span>10 Days Duration</span>
+                        <a href="history_episode_details.html"
+                            class="flex items-center gap-1 font-bold text-primary hover:underline">
+                            View Details <span class="material-icons text-sm">chevron_right</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Create Episode Modal -->
+    <div id="createModal" class="fixed inset-0 z-[100] hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="closeCreateModal()">
+        </div>
+
+        <!-- Modal Content -->
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl p-8 transform transition-all scale-100">
+            <h2 class="text-2xl font-bold mb-2">New Dengue Episode</h2>
+            <p class="text-slate-500 text-sm mb-6">Start tracking a new episode. Please answer the initial assessment.
+            </p>
+
+            <form id="newEpisodeForm" onsubmit="handleNewEpisode(event)" class="space-y-6">
+                <!-- Question 1 -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Do you actively have
+                        a fever?</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="hasFever" value="yes" class="peer sr-only"
+                                onchange="toggleTempInput(true)" required>
+                            <div
+                                class="p-3 text-center rounded-lg border border-slate-200 dark:border-slate-700 peer-checked:bg-red-50 peer-checked:border-red-500 peer-checked:text-red-700 transition-all font-bold">
+                                Yes
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="hasFever" value="no" class="peer sr-only"
+                                onchange="toggleTempInput(false)">
+                            <div
+                                class="p-3 text-center rounded-lg border border-slate-200 dark:border-slate-700 peer-checked:bg-green-50 peer-checked:border-green-500 peer-checked:text-green-700 transition-all font-bold">
+                                No
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Conditional Temp Input -->
+                <div id="tempInputGroup" class="hidden">
+                    <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Current Temperature
+                        (°F)</label>
+                    <div class="relative">
+                        <input type="number" step="0.1" placeholder="e.g. 101.5"
+                            class="w-full pl-4 pr-12 py-3 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary font-bold">
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">°F</span>
+                    </div>
+                </div>
+
+                <div class="pt-4 flex gap-3">
+                    <button type="button" onclick="closeCreateModal()"
+                        class="flex-1 py-3 font-bold text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors">Cancel</button>
+                    <button type="submit"
+                        class="flex-1 py-3 font-bold bg-primary text-slate-900 rounded-lg hover:opacity-90 shadow-lg shadow-primary/20 transition-all">Start
+                        Tracking</button>
+                </div>
+            </form>
+        </div>
+        <!-- Success Modal -->
+        <div id="successModal" class="fixed inset-0 z-[110] hidden">
+            <!-- Backdrop -->
+            <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"></div>
+
+            <!-- Modal Content -->
+            <div
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-sm bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden transform transition-all scale-100">
+                <!-- Green Gradient Top (Optional decoration) -->
+                <div class="h-2 bg-gradient-to-r from-green-400 to-primary"></div>
+
+                <div class="p-8 text-center">
+                    <!-- Icon -->
+                    <div
+                        class="mx-auto w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-6 shadow-sm">
+                        <span class="material-icons text-5xl text-green-500">celebration</span>
+                    </div>
+
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">Congratulations!</h2>
+
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-8 leading-relaxed">
+                        Your episode has been successfully created. Let's start with a quick health check to assess your
+                        current status.
+                    </p>
+
+                    <button onclick="window.location.href='health_assessment_symptoms.html'"
+                        class="w-full py-3.5 bg-gradient-to-r from-green-400 to-primary text-slate-900 font-bold rounded-xl shadow-lg shadow-green-500/30 hover:shadow-green-500/40 hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
+                        Start Health Assessment
+                        <span class="material-icons text-lg">arrow_forward</span>
+                    </button>
+                </div>
+
+                <!-- Step Indicator (Visual only) -->
+                <div
+                    class="bg-slate-50 dark:bg-slate-800 p-3 text-center border-t border-slate-100 dark:border-slate-800">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Step 1 of 3
+                        Complete</span>
+                </div>
+            </div>
+        </div>
+
+        <script src="assets/scripts/main.js"></script>
+        <script>
+            function openCreateModal() {
+                document.getElementById('createModal').classList.remove('hidden');
+            }
+
+            function closeCreateModal() {
+                document.getElementById('createModal').classList.add('hidden');
+            }
+
+            function toggleTempInput(show) {
+                const el = document.getElementById('tempInputGroup');
+                if (show) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            }
+
+            function handleNewEpisode(e) {
+                e.preventDefault();
+                // Close the Create Modal
+                closeCreateModal();
+                // Show the Success Modal
+                document.getElementById('successModal').classList.remove('hidden');
+            }
+        </script>
+</body>
+
+</html>

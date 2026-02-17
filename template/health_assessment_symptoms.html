@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Health Assessment | Dengue Management</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="assets/scripts/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="border-b border-primary/10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                    <span class="material-icons text-white text-xl">health_and_safety</span>
+                </div>
+                <span class="font-bold text-xl tracking-tight">DengueCare</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex gap-4 text-sm font-medium">
+                    <a class="text-primary" href="#">Assessment</a>
+                    <a class="text-slate-500 hover:text-primary transition-colors" href="#">Resources</a>
+                    <a class="text-slate-500 hover:text-primary transition-colors" href="#">Emergency</a>
+                </div>
+                <button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <span class="material-icons text-slate-600 dark:text-slate-400">account_circle</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 py-12">
+        <!-- Progress Header -->
+        <div class="mb-12">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">Health Assessment</h1>
+                    <p class="text-slate-500 dark:text-slate-400">Complete this form to evaluate your symptoms and risk
+                        level.</p>
+                </div>
+                <span class="text-sm font-semibold text-primary uppercase tracking-wider">Step 1 of 3</span>
+            </div>
+            <div class="h-1.5 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-primary w-1/3"></div>
+            </div>
+        </div>
+
+        <!-- Assessment Form -->
+        <form class="space-y-12" action="health_assessment_history.html">
+            <!-- Symptom Grid Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Normal Symptoms Column -->
+                <section>
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="material-icons text-slate-400">info</span>
+                        <h2 class="text-lg font-semibold">Common Symptoms</h2>
+                    </div>
+                    <div class="grid grid-cols-1 gap-3">
+                        <label
+                            class="group relative flex items-center p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer hover:border-primary transition-all shadow-sm">
+                            <input class="peer hidden" type="checkbox" />
+                            <div
+                                class="w-6 h-6 border-2 border-slate-300 dark:border-slate-700 rounded-md flex items-center justify-center peer-checked:bg-primary peer-checked:border-primary transition-colors">
+                                <span
+                                    class="material-icons text-white text-sm scale-0 peer-checked:scale-100 transition-transform">check</span>
+                            </div>
+                            <div class="ml-4">
+                                <p class="font-medium">High Fever</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Sudden high temperature &gt; 38°C
+                                </p>
+                            </div>
+                        </label>
+                        <label
+                            class="group relative flex items-center p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer hover:border-primary transition-all shadow-sm">
+                            <input class="peer hidden" type="checkbox" />
+                            <div
+                                class="w-6 h-6 border-2 border-slate-300 dark:border-slate-700 rounded-md flex items-center justify-center peer-checked:bg-primary peer-checked:border-primary transition-colors">
+                                <span
+                                    class="material-icons text-white text-sm scale-0 peer-checked:scale-100 transition-transform">check</span>
+                            </div>
+                            <div class="ml-4">
+                                <p class="font-medium">Severe Headache</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Frontal headache or pain behind
+                                    eyes</p>
+                            </div>
+                        </label>
+                        <label
+                            class="group relative flex items-center p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer hover:border-primary transition-all shadow-sm">
+                            <input class="peer hidden" type="checkbox" />
+                            <div
+                                class="w-6 h-6 border-2 border-slate-300 dark:border-slate-700 rounded-md flex items-center justify-center peer-checked:bg-primary peer-checked:border-primary transition-colors">
+                                <span
+                                    class="material-icons text-white text-sm scale-0 peer-checked:scale-100 transition-transform">check</span>
+                            </div>
+                            <div class="ml-4">
+                                <p class="font-medium">Muscle &amp; Joint Pain</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Aches in bones, back, or legs</p>
+                            </div>
+                        </label>
+                        <label
+                            class="group relative flex items-center p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer hover:border-primary transition-all shadow-sm">
+                            <input class="peer hidden" type="checkbox" />
+                            <div
+                                class="w-6 h-6 border-2 border-slate-300 dark:border-slate-700 rounded-md flex items-center justify-center peer-checked:bg-primary peer-checked:border-primary transition-colors">
+                                <span
+                                    class="material-icons text-white text-sm scale-0 peer-checked:scale-100 transition-transform">check</span>
+                            </div>
+                            <div class="ml-4">
+                                <p class="font-medium">Nausea or Rash</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Vomiting or skin discoloration</p>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+                <!-- Severe Symptoms Column -->
+                <section>
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="material-icons text-red-500">warning</span>
+                        <h2 class="text-lg font-semibold text-red-600 dark:text-red-400">Severe Warning Signs</h2>
+                    </div>
+                    <div class="grid grid-cols-1 gap-3">
+                        <label
+                            class="group relative flex items-center p-4 bg-red-50/30 dark:bg-red-900/10 border border-red-100 dark:border-red-900/30 rounded-xl cursor-pointer hover:border-red-500 transition-all shadow-sm">
+                            <input class="peer hidden" type="checkbox" />
+                            <div
+                                class="w-6 h-6 border-2 border-red-200 dark:border-red-900 rounded-md flex items-center justify-center peer-checked:bg-red-500 peer-checked:border-red-500 transition-colors">
+                                <span
+                                    class="material-icons text-white text-sm scale-0 peer-checked:scale-100 transition-transform">check</span>
+                            </div>
+                            <div class="ml-4">
+                                <p class="font-medium">Severe Abdominal Pain</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 italic">Critical: Persistent pain
+                                    or tenderness</p>
+                            </div>
+                        </label>
+                        <label
+                            class="group relative flex items-center p-4 bg-red-50/30 dark:bg-red-900/10 border border-red-100 dark:border-red-900/30 rounded-xl cursor-pointer hover:border-red-500 transition-all shadow-sm">
+                            <input class="peer hidden" type="checkbox" />
+                            <div
+                                class="w-6 h-6 border-2 border-red-200 dark:border-red-900 rounded-md flex items-center justify-center peer-checked:bg-red-500 peer-checked:border-red-500 transition-colors">
+                                <span
+                                    class="material-icons text-white text-sm scale-0 peer-checked:scale-100 transition-transform">check</span>
+                            </div>
+                            <div class="ml-4">
+                                <p class="font-medium">Persistent Vomiting</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 italic">More than 3 times in 24
+                                    hours</p>
+                            </div>
+                        </label>
+                        <label
+                            class="group relative flex items-center p-4 bg-red-50/30 dark:bg-red-900/10 border border-red-100 dark:border-red-900/30 rounded-xl cursor-pointer hover:border-red-500 transition-all shadow-sm">
+                            <input class="peer hidden" type="checkbox" />
+                            <div
+                                class="w-6 h-6 border-2 border-red-200 dark:border-red-900 rounded-md flex items-center justify-center peer-checked:bg-red-500 peer-checked:border-red-500 transition-colors">
+                                <span
+                                    class="material-icons text-white text-sm scale-0 peer-checked:scale-100 transition-transform">check</span>
+                            </div>
+                            <div class="ml-4">
+                                <p class="font-medium">Bleeding Gums / Nose</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 italic">Or presence of blood in
+                                    vomit/stool</p>
+                            </div>
+                        </label>
+                        <label
+                            class="group relative flex items-center p-4 bg-red-50/30 dark:bg-red-900/10 border border-red-100 dark:border-red-900/30 rounded-xl cursor-pointer hover:border-red-500 transition-all shadow-sm">
+                            <input class="peer hidden" type="checkbox" />
+                            <div
+                                class="w-6 h-6 border-2 border-red-200 dark:border-red-900 rounded-md flex items-center justify-center peer-checked:bg-red-500 peer-checked:border-red-500 transition-colors">
+                                <span
+                                    class="material-icons text-white text-sm scale-0 peer-checked:scale-100 transition-transform">check</span>
+                            </div>
+                            <div class="ml-4">
+                                <p class="font-medium">Lethargy / Restlessness</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 italic">Feeling extremely tired or
+                                    confused</p>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Duration Selection Section -->
+            <section
+                class="bg-white dark:bg-slate-900 p-8 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm">
+                <div class="mb-8">
+                    <h2 class="text-xl font-semibold mb-2">Duration of Symptoms</h2>
+                    <p class="text-slate-500 dark:text-slate-400">How many days have you been experiencing these
+                        symptoms?</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <label class="flex-1 min-w-[60px]">
+                        <input checked="" class="peer hidden" name="duration" type="radio" />
+                        <div
+                            class="h-14 flex items-center justify-center border-2 border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:text-primary font-bold transition-all">
+                            1
+                        </div>
+                    </label>
+                    <!-- ... (Repeated other duration options) ... -->
+                    <label class="flex-1 min-w-[60px]">
+                        <input class="peer hidden" name="duration" type="radio" />
+                        <div
+                            class="h-14 flex items-center justify-center border-2 border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:text-primary font-bold transition-all">
+                            2
+                        </div>
+                    </label>
+                    <label class="flex-1 min-w-[60px]">
+                        <input class="peer hidden" name="duration" type="radio" />
+                        <div
+                            class="h-14 flex items-center justify-center border-2 border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:text-primary font-bold transition-all">
+                            3
+                        </div>
+                    </label>
+                    <label class="flex-1 min-w-[60px]">
+                        <input class="peer hidden" name="duration" type="radio" />
+                        <div
+                            class="h-14 flex items-center justify-center border-2 border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:text-primary font-bold transition-all">
+                            4
+                        </div>
+                    </label>
+                    <label class="flex-1 min-w-[60px]">
+                        <input class="peer hidden" name="duration" type="radio" />
+                        <div
+                            class="h-14 flex items-center justify-center border-2 border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:text-primary font-bold transition-all">
+                            5
+                        </div>
+                    </label>
+                    <label class="flex-1 min-w-[60px]">
+                        <input class="peer hidden" name="duration" type="radio" />
+                        <div
+                            class="h-14 flex items-center justify-center border-2 border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:text-primary font-bold transition-all">
+                            6
+                        </div>
+                    </label>
+                    <label class="flex-1 min-w-[60px]">
+                        <input class="peer hidden" name="duration" type="radio" />
+                        <div
+                            class="h-14 flex items-center justify-center border-2 border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:text-primary font-bold transition-all">
+                            7
+                        </div>
+                    </label>
+                    <label class="flex-1 min-w-[80px]">
+                        <input class="peer hidden" name="duration" type="radio" />
+                        <div
+                            class="h-14 flex items-center justify-center border-2 border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:text-primary font-bold transition-all">
+                            7+
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Footer Actions -->
+            <div
+                class="flex flex-col md:flex-row items-center justify-between gap-6 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <div class="flex items-start gap-3 max-w-md">
+                    <span class="material-icons text-slate-400 mt-1">privacy_tip</span>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        This assessment is for screening purposes only. If you are experiencing severe symptoms, please
+                        seek immediate medical attention at the nearest emergency facility.
+                    </p>
+                </div>
+                <div class="flex gap-4 w-full md:w-auto">
+                    <button type="reset"
+                        class="flex-1 md:flex-none px-8 py-4 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all">
+                        Reset Form
+                    </button>
+                    <button type="submit"
+                        class="flex-1 md:flex-none px-12 py-4 bg-primary text-slate-900 font-bold rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                        Calculate Risk Profile
+                    </button>
+                </div>
+            </div>
+        </form>
+    </main>
+    <!-- Contextual Info Section -->
+    <div class="bg-primary/5 border-y border-primary/10 py-16 mt-20">
+        <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="flex flex-col gap-4">
+                <div
+                    class="w-12 h-12 bg-white dark:bg-slate-900 rounded-full flex items-center justify-center shadow-sm">
+                    <span class="material-icons text-primary">verified_user</span>
+                </div>
+                <h3 class="font-bold">Privacy Guaranteed</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Your health data is encrypted and used only for
+                    your personal assessment.</p>
+            </div>
+            <!-- ... -->
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer class="py-12 px-6">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-2 grayscale opacity-50">
+                <div class="w-6 h-6 bg-slate-400 rounded flex items-center justify-center">
+                    <span class="material-icons text-white text-xs">health_and_safety</span>
+                </div>
+                <span class="font-bold text-sm tracking-tight text-slate-500">DengueCare v2.1</span>
+            </div>
+            <!-- ... -->
+        </div>
+    </footer>
+    <script src="assets/scripts/main.js"></script>
+</body>
+
+</html>

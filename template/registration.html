@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Create Your Account | Dengue Awareness</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="assets/scripts/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .progress-line {
+            height: 4px;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display antialiased text-slate-800 dark:text-slate-200">
+    <!-- Top Navigation / Logo -->
+    <nav class="w-full py-6 px-8 flex justify-between items-center max-w-7xl mx-auto">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                <span class="material-icons text-white">health_and_safety</span>
+            </div>
+            <span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Dengue<span
+                    class="text-primary">Shield</span></span>
+        </div>
+        <div class="hidden md:block">
+            <span class="text-sm text-slate-500 dark:text-slate-400">Already have an account? <a
+                    class="text-primary font-semibold hover:underline" href="login.html">Log In</a></span>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow flex items-center justify-center px-4 py-12">
+        <div class="w-full max-w-xl">
+            <!-- Progress Stepper Header -->
+            <div class="mb-8">
+                <div class="flex justify-between items-end mb-4">
+                    <div>
+                        <h1 class="text-3xl font-bold text-slate-900 dark:text-white">Create Your Account</h1>
+                        <p class="text-slate-500 dark:text-slate-400 mt-1" id="step-title">Step 1: Personal Details</p>
+                    </div>
+                    <span class="text-sm font-medium text-primary" id="progress-text">33% Complete</span>
+                </div>
+                <div class="w-full bg-slate-200 dark:bg-slate-800 progress-line rounded-full overflow-hidden flex">
+                    <div class="w-1/3 bg-primary h-full transition-all duration-500" id="progress-bar-fill"></div>
+                    <div class="w-2/3 bg-transparent h-full"></div>
+                </div>
+                <div class="flex justify-between mt-3 text-xs font-semibold uppercase tracking-wider">
+                    <span class="text-primary" id="step-1-indicator">Personal Info</span>
+                    <span class="text-slate-400 dark:text-slate-600 transition-colors duration-300"
+                        id="step-2-indicator">Identity</span>
+                    <span class="text-slate-400 dark:text-slate-600 transition-colors duration-300"
+                        id="step-3-indicator">Security</span>
+                </div>
+            </div>
+
+            <!-- Registration Card -->
+            <div
+                class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl shadow-slate-200/50 dark:shadow-none p-8 md:p-10 relative overflow-hidden">
+
+                <!-- STEP 1: PERSONAL INFO -->
+                <div id="step-personal" class="transition-opacity duration-300">
+                    <div class="mb-6 flex items-start gap-4 p-4 bg-primary/10 rounded-lg border border-primary/20">
+                        <span class="material-icons text-primary mt-0.5">info</span>
+                        <p class="text-sm text-slate-700 dark:text-slate-300">
+                            Your location helps us provide real-time local dengue alerts and heatmaps for your specific
+                            neighborhood.
+                        </p>
+                    </div>
+
+                    <form class="space-y-6" onsubmit="event.preventDefault();">
+                        <!-- Name and Phone -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-slate-700 dark:text-slate-300"
+                                    for="full_name">Full
+                                    Name</label>
+                                <input
+                                    class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all dark:text-white"
+                                    id="full_name" placeholder="John Doe" type="text" />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-slate-700 dark:text-slate-300"
+                                    for="phone">Phone
+                                    Number</label>
+                                <div class="relative">
+                                    <span
+                                        class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium border-r border-slate-200 dark:border-slate-700 pr-2">+880</span>
+                                    <input
+                                        class="w-full pl-16 pr-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all dark:text-white"
+                                        id="phone" placeholder="1XXX XXXXXX" type="tel" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location Information -->
+                        <div class="space-y-4">
+                            <h3
+                                class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest border-b border-slate-100 dark:border-slate-800 pb-2">
+                                Location Information
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label
+                                        class="text-sm font-medium text-slate-600 dark:text-slate-400">Division</label>
+                                    <div class="relative">
+                                        <select
+                                            class="w-full appearance-none px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all dark:text-white cursor-pointer">
+                                            <option value="">Select Division</option>
+                                            <option value="dhaka">Dhaka</option>
+                                            <option value="chattogram">Chattogram</option>
+                                            <option value="rajshahi">Rajshahi</option>
+                                        </select>
+                                        <span
+                                            class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <label
+                                        class="text-sm font-medium text-slate-600 dark:text-slate-400">District</label>
+                                    <div class="relative">
+                                        <select
+                                            class="w-full appearance-none px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all dark:text-white cursor-pointer">
+                                            <option value="">Select District</option>
+                                            <option value="dhaka_city">Dhaka City</option>
+                                            <option value="gazipur">Gazipur</option>
+                                        </select>
+                                        <span
+                                            class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-sm font-medium text-slate-600 dark:text-slate-400">Post
+                                        Office</label>
+                                    <div class="relative">
+                                        <select
+                                            class="w-full appearance-none px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all dark:text-white cursor-pointer">
+                                            <option value="">Select Post Office</option>
+                                            <option value="dhaka_gpo">Dhaka GPO</option>
+                                            <option value="banani_po">Banani PO</option>
+                                            <option value="gulshan_po">Gulshan PO</option>
+                                            <option value="uttara_po">Uttara PO</option>
+                                        </select>
+                                        <span
+                                            class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-sm font-medium text-slate-600 dark:text-slate-400">Area /
+                                        Neighborhood</label>
+                                    <div class="relative">
+                                        <select
+                                            class="w-full appearance-none px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all dark:text-white cursor-pointer">
+                                            <option value="">Select Area</option>
+                                            <option value="banani">Banani</option>
+                                            <option value="gulshan">Gulshan</option>
+                                            <option value="uttara">Uttara</option>
+                                        </select>
+                                        <span
+                                            class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="pt-6 flex flex-col sm:flex-row gap-4">
+                            <a href="index.html"
+                                class="w-full sm:w-1/3 order-2 sm:order-1 px-6 py-3.5 rounded-lg border-2 border-slate-100 dark:border-slate-800 font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
+                                <span class="material-icons text-xl">arrow_back</span>
+                                Back
+                            </a>
+                            <button id="btn-next-step1"
+                                class="w-full sm:w-2/3 order-1 sm:order-2 px-6 py-3.5 bg-primary text-black font-bold rounded-lg hover:brightness-105 active:scale-[0.98] transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2"
+                                type="button">
+                                Next: Identity
+                                <span class="material-icons text-xl">arrow_forward</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- STEP 2: IDENTITY -->
+                <div id="step-identity" class="hidden transition-opacity duration-300">
+                    <div class="mb-6 flex items-start gap-4 p-4 bg-primary/10 rounded-lg border border-primary/20">
+                        <span class="material-icons text-primary mt-0.5">verified_user</span>
+                        <p class="text-sm text-slate-700 dark:text-slate-300">
+                            Verification guarantees your medical reports are accurately linked to your profile during
+                            outbreaks.
+                        </p>
+                    </div>
+
+                    <form class="space-y-6" onsubmit="event.preventDefault();">
+                        <!-- Nationality -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Nationality</label>
+                            <div class="relative">
+                                <select
+                                    class="w-full appearance-none px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all dark:text-white cursor-pointer">
+                                    <option value="">Select your country</option>
+                                    <option value="bangladesh" selected>Bangladesh</option>
+                                    <option value="india">India</option>
+                                    <option value="nepal">Nepal</option>
+                                </select>
+                                <span
+                                    class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+                            </div>
+                        </div>
+
+                        <!-- ID Type -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Identification
+                                Type</label>
+                            <div class="grid grid-cols-2 gap-4">
+                                <label
+                                    class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 border-primary bg-primary/5">
+                                    <input type="radio" name="id_type" class="text-primary focus:ring-primary h-4 w-4"
+                                        checked>
+                                    <span class="ml-2 text-sm font-medium text-slate-700 dark:text-slate-200">National
+                                        ID</span>
+                                </label>
+                                <label
+                                    class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700">
+                                    <input type="radio" name="id_type" class="text-primary focus:ring-primary h-4 w-4">
+                                    <span class="ml-2 text-sm font-medium text-slate-700 dark:text-slate-200">Birth
+                                        Cert.</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- ID Number -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">ID Number</label>
+                            <input
+                                class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all dark:text-white"
+                                placeholder="XXXX-XXXX-XXXX-XXXX" type="text" />
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="pt-2 flex flex-col sm:flex-row gap-4">
+                            <button id="btn-back-step2"
+                                class="w-full sm:w-1/3 order-2 sm:order-1 px-6 py-3.5 rounded-lg border-2 border-slate-100 dark:border-slate-800 font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 "
+                                type="button">
+                                Back
+                            </button>
+                            <button id="btn-continue-step2"
+                                class="w-full sm:w-2/3 order-1 sm:order-2 px-6 py-3.5 bg-primary text-black font-bold rounded-lg hover:brightness-105 active:scale-[0.98] transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2"
+                                type="button">
+                                Next: Security
+                                <span class="material-icons text-xl">arrow_forward</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- STEP 3: SECURITY (Hidden) -->
+                <div id="step-security" class="hidden transition-opacity duration-300">
+                    <div
+                        class="mb-6 flex items-start gap-4 p-4 bg-amber-50 dark:bg-amber-900/20 rounded-lg border border-amber-200 dark:border-amber-800/30">
+                        <span class="material-icons text-amber-500 mt-0.5">lock_reset</span>
+                        <p class="text-sm text-slate-700 dark:text-slate-300">
+                            Create a strong password to protect your sensitive health data from unauthorized access.
+                        </p>
+                    </div>
+
+                    <form class="space-y-6" onsubmit="event.preventDefault();">
+                        <!-- Password -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Password</label>
+                            <div class="relative">
+                                <input
+                                    class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all dark:text-white"
+                                    type="password" value="Password123!" />
+                                <button
+                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                                    type="button">
+                                    <span class="material-icons text-xl">visibility</span>
+                                </button>
+                            </div>
+                            <!-- Strength Meter -->
+                            <div
+                                class="flex gap-1 h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="bg-primary w-3/4"></div>
+                            </div>
+                            <p class="text-xs text-primary font-medium">Strong password</p>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Confirm
+                                Password</label>
+                            <input
+                                class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all dark:text-white"
+                                type="password" value="Password123!" />
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="pt-2 flex flex-col sm:flex-row gap-4">
+                            <button id="btn-back-step3"
+                                class="w-full sm:w-1/3 order-2 sm:order-1 px-6 py-3.5 rounded-lg border-2 border-slate-100 dark:border-slate-800 font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2"
+                                type="button">
+                                Back
+                            </button>
+                            <button id="btn-finish-step3"
+                                class="w-full sm:w-2/3 order-1 sm:order-2 px-6 py-3.5 bg-primary text-black font-bold rounded-lg hover:brightness-105 active:scale-[0.98] transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2"
+                                type="button">
+                                Finish Setup
+                                <span class="material-icons text-xl">check_circle</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Trust Footer -->
+            <div class="mt-12 text-center">
+                <p class="text-sm text-slate-500 dark:text-slate-400 flex items-center justify-center gap-2">
+                    <span class="material-icons text-sm">lock</span>
+                    Your data is securely stored and encrypted.
+                </p>
+                <div class="mt-6 flex justify-center gap-8 opacity-40 grayscale">
+                    <div class="flex items-center gap-1 font-bold text-slate-900 dark:text-white">
+                        <span class="material-icons">verified_user</span> HIPAA
+                    </div>
+                    <div class="flex items-center gap-1 font-bold text-slate-900 dark:text-white">
+                        <span class="material-icons">shield</span> GDPS
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Map Preview Placeholder (Contextual Visual) -->
+    <div
+        class="hidden lg:block fixed right-12 bottom-12 w-64 h-64 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transform rotate-3">
+        <div class="relative w-full h-full">
+            <img alt="Regional Map" class="w-full h-full object-cover opacity-60"
+                data-alt="Modern abstract map illustration showing data points" src="assets/images/map_preview.jpg" />
+            <div class="absolute inset-0 bg-gradient-to-t from-white dark:from-slate-900 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+                <div class="bg-primary/90 backdrop-blur px-3 py-2 rounded-lg inline-flex items-center gap-2 shadow-sm">
+                    <div class="w-2 h-2 rounded-full bg-white animate-pulse"></div>
+                    <span class="text-[10px] font-bold text-black uppercase tracking-wider">Live Outbreak Data</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300">
+        <div
+            class="bg-white dark:bg-background-dark max-w-md w-full rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+            <div class="h-48 bg-primary/10 dark:bg-primary/5 flex items-center justify-center relative">
+                <div class="relative">
+                    <div
+                        class="w-24 h-24 bg-primary rounded-full flex items-center justify-center shadow-xl shadow-primary/30 z-10 relative">
+                        <span class="material-icons text-5xl text-slate-900">celebration</span>
+                    </div>
+                    <div class="absolute -top-4 -left-4 w-8 h-8 bg-neutral-green-200 rounded-full animate-pulse"></div>
+                    <div class="absolute top-10 -right-8 w-6 h-6 bg-primary/40 rounded-full"></div>
+                </div>
+                <!-- Abstract Pattern Background -->
+                <div class="absolute inset-0 opacity-20 pointer-events-none">
+                    <div class="w-full h-full"
+                        style="background-image: radial-gradient(circle at 2px 2px, #13ec5b 1px, transparent 0); background-size: 20px 20px;">
+                    </div>
+                </div>
+            </div>
+            <div class="p-8 text-center">
+                <h2 class="text-2xl font-bold text-neutral-green-900 dark:text-white mb-2">Congratulations!</h2>
+                <p class="text-slate-600 dark:text-slate-400 mb-8">Your account is ready. Let's start with a quick
+                    health check to keep you and your community safe from Dengue.</p>
+                <button onclick="window.location.href='dashboard_overview.html'"
+                    class="w-full py-4 bg-primary text-slate-900 font-bold rounded-xl shadow-lg shadow-primary/30 hover:bg-primary/90 transition-all flex items-center justify-center gap-3">
+                    Start Health Assessment
+                    <span class="material-icons">arrow_forward</span>
+                </button>
+                <p class="mt-6 text-xs text-slate-400 uppercase tracking-widest font-semibold">All Steps Complete</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/scripts/main.js"></script>
+</body>
+
+</html>

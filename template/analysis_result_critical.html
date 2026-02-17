@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Analysis Result: Critical Status</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="assets/scripts/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>
+        tailwind.config.theme.extend.colors.critical = "#ef4444";
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen font-display">
+    <!-- Header Navigation -->
+    <header
+        class="border-b border-primary/10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                    <span class="material-icons text-white text-sm">health_and_safety</span>
+                </div>
+                <span class="font-bold text-lg tracking-tight">DengueGuard</span>
+            </div>
+            <nav class="hidden md:flex items-center gap-6">
+                <a class="text-sm font-medium hover:text-primary transition-colors"
+                    href="dashboard_overview.html">Dashboard</a>
+                <a class="text-sm font-medium hover:text-primary transition-colors text-primary"
+                    href="health_assessment_symptoms.html">Assessment</a>
+                <a class="text-sm font-medium hover:text-primary transition-colors text-slate-500"
+                    href="education.html">Education</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <button
+                    class="text-sm font-medium border border-primary/20 px-4 py-2 rounded-lg hover:bg-primary/5 transition-colors">Emergency
+                    Protocol</button>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Top Status Alert -->
+        <div
+            class="mb-8 overflow-hidden rounded-xl border-2 border-critical bg-white dark:bg-slate-900 shadow-xl shadow-critical/5">
+            <div class="bg-critical px-6 py-4 flex items-center justify-between text-white">
+                <div class="flex items-center gap-3">
+                    <span class="material-icons text-3xl">warning</span>
+                    <div>
+                        <h1 class="text-xl font-bold uppercase tracking-wider">Analysis Result: Critical Condition</h1>
+                        <p class="text-white/90 text-sm">Immediate medical intervention is required based on your
+                            symptoms.</p>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-semibold">URGENT LEVEL 5</span>
+                </div>
+            </div>
+            <div class="p-6 md:flex gap-8 items-start">
+                <div class="flex-1 mb-6 md:mb-0">
+                    <h2 class="text-lg font-bold mb-3 flex items-center gap-2">
+                        <span class="material-icons text-critical">report_problem</span>
+                        Key Findings
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        The assessment indicates severe warning signs associated with Dengue Hemorrhagic Fever (DHF).
+                        Symptoms such as persistent abdominal pain, rapid breathing, and plasma leakage require
+                        hospitalization.
+                    </p>
+                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div
+                            class="flex items-center gap-2 text-sm bg-slate-100 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
+                            <span class="w-2 h-2 rounded-full bg-critical"></span> Severe Abdominal Pain
+                        </div>
+                        <div
+                            class="flex items-center gap-2 text-sm bg-slate-100 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
+                            <span class="w-2 h-2 rounded-full bg-critical"></span> Rapid Platelet Drop
+                        </div>
+                        <div
+                            class="flex items-center gap-2 text-sm bg-slate-100 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
+                            <span class="w-2 h-2 rounded-full bg-critical"></span> Persistent Vomiting
+                        </div>
+                        <div
+                            class="flex items-center gap-2 text-sm bg-slate-100 dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
+                            <span class="w-2 h-2 rounded-full bg-critical"></span> Mucosal Bleeding
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-80 space-y-3">
+                    <a href="dashboard_overview.html"
+                        class="w-full bg-primary hover:bg-primary/90 text-slate-900 font-bold py-4 rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2">
+                        <span class="material-icons">track_changes</span>
+                        Start Daily Tracking
+                    </a>
+                    <a href="health_assessment_symptoms.html"
+                        class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-medium py-3 rounded-xl hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
+                        <span class="material-icons">refresh</span>
+                        Re-take Assessment
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column: Recommendations -->
+            <div class="lg:col-span-1 space-y-6">
+                <section
+                    class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                        <span class="material-icons text-primary">fact_check</span>
+                        Immediate Actions
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3">
+                            <span class="material-icons text-critical shrink-0">emergency</span>
+                            <div>
+                                <p class="font-semibold text-sm">Proceed to ER</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Pack a bag with essentials and
+                                    identification. Do not drive yourself.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="material-icons text-blue-500 shrink-0">water_drop</span>
+                            <div>
+                                <p class="font-semibold text-sm">Stay Hydrated</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Sip oral rehydration salts (ORS)
+                                    frequently until you reach the hospital.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="material-icons text-orange-500 shrink-0">do_not_disturb</span>
+                            <div>
+                                <p class="font-semibold text-sm text-orange-600">Avoid Aspirin/Ibuprofen</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Do NOT take NSAIDs as they
+                                    increase the risk of bleeding. Use Paracetamol only.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    </ul>
+                </section>
+
+                <section
+                    class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                        <span class="material-icons text-blue-500">upload_file</span>
+                        Lab Reports
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-4">Upload your CBC or NS1 report for doctor's review.</p>
+                    <div
+                        class="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-lg p-6 text-center hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer group">
+                        <span
+                            class="material-icons text-slate-400 group-hover:text-primary transition-colors text-3xl mb-2">cloud_upload</span>
+                        <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Click to upload report</p>
+                        <p class="text-[10px] text-slate-400">JPG, PNG, PDF (Max 5MB)</p>
+                        <input type="file" class="hidden">
+                    </div>
+                </section>
+                <section class="bg-primary/10 dark:bg-primary/5 p-6 rounded-xl border border-primary/20">
+                    <h4 class="font-bold text-sm text-slate-800 dark:text-slate-200 mb-2">Patient Monitoring Tip</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        The most critical phase of Dengue often starts when the fever breaks. Monitor closely for 24-48
+                        hours after the temperature drops.
+                    </p>
+                </section>
+            </div>
+            <!-- Right Column: Hospital Finder -->
+            <div class="lg:col-span-2 space-y-6">
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <div
+                        class="p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-bold text-lg">Nearby Medical Facilities</h3>
+                            <p class="text-xs text-slate-500">Showing specialized centers for Dengue treatment near you.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-slate-100 dark:bg-slate-800">
+                        <!-- Hospital Card 1 -->
+                        <div
+                            class="bg-white dark:bg-slate-900 p-5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <div class="flex justify-between items-start mb-3">
+                                <span
+                                    class="bg-primary/20 text-primary-dark dark:text-primary px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Govt</span>
+                                <span class="text-xs text-slate-400 font-medium">1.2 km away</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 dark:text-white mb-1">City General Hospital</h4>
+                            <p class="text-xs text-slate-500 mb-4 flex items-start gap-1">
+                                <span class="material-icons text-sm">location_on</span>
+                                450 Medical Plaza, Central District
+                            </p>
+                            <div class="flex items-center gap-2 mt-auto">
+                                <a class="flex-1 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-center text-xs font-bold py-2 rounded-lg flex items-center justify-center gap-2"
+                                    href="tel:+123456789">
+                                    <span class="material-icons text-sm">call</span> Call Now
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Hospital Card 2 -->
+                        <div
+                            class="bg-white dark:bg-slate-900 p-5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <div class="flex justify-between items-start mb-3">
+                                <span
+                                    class="bg-blue-100 text-blue-600 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Private</span>
+                                <span class="text-xs text-slate-400 font-medium">2.5 km away</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 dark:text-white mb-1">St. Mary’s Specialty Center</h4>
+                            <p class="text-xs text-slate-500 mb-4 flex items-start gap-1">
+                                <span class="material-icons text-sm">location_on</span>
+                                88 Health Blvd, West Wing
+                            </p>
+                            <div class="flex items-center gap-2 mt-auto">
+                                <a class="flex-1 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-center text-xs font-bold py-2 rounded-lg flex items-center justify-center gap-2"
+                                    href="tel:+987654321">
+                                    <span class="material-icons text-sm">call</span> Call Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Map View -->
+                    <div class="h-64 relative bg-slate-200 dark:bg-slate-800">
+                        <div class="absolute inset-0 overflow-hidden">
+                            <img class="w-full h-full object-cover opacity-60 grayscale"
+                                data-alt="Modern minimalist city map with location pins" data-location="New York"
+                                src="assets/images/hospital_map.jpg" />
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-white dark:from-slate-900 via-transparent to-transparent">
+                            </div>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4 flex justify-center">
+                            <button
+                                class="bg-white dark:bg-slate-900 px-4 py-2 rounded-full shadow-lg border border-slate-200 dark:border-slate-700 text-xs font-bold flex items-center gap-2">
+                                <span class="material-icons text-sm text-primary">zoom_in</span>
+                                Expand Full Map
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer Info -->
+        <footer class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800 text-center text-slate-500 pb-12">
+            <p class="text-xs max-w-2xl mx-auto leading-loose">
+                Disclaimer: This analysis is based on self-reported data and is not a clinical diagnosis. Always seek
+                the advice of a qualified healthcare professional. In case of severe emergency, dial your local
+                emergency services (e.g., 911) immediately.
+            </p>
+            <div class="mt-4 flex items-center justify-center gap-4 text-xs">
+                <a class="hover:text-primary underline" href="#">Privacy Policy</a>
+                <a class="hover:text-primary underline" href="#">Emergency Directory</a>
+                <a class="hover:text-primary underline" href="#">Terms of Service</a>
+            </div>
+        </footer>
+    </main>
+    <script src="assets/scripts/main.js"></script>
+</body>
+
+</html>

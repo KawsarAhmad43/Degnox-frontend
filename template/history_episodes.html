@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>History - DengueGuard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="assets/scripts/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style type="text/tailwindcss">
+        .sidebar-active {
+            @apply bg-primary/10 text-primary border-r-4 border-primary;
+        }
+    </style>
+</head>
+
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 min-h-screen">
+
+    <!-- Sidebar Navigation -->
+    <aside
+        class="fixed left-0 top-0 h-full w-64 bg-white dark:bg-background-dark border-r border-primary/10 shadow-sm z-50 hidden lg:block">
+        <div class="p-6 flex items-center gap-2 mb-8">
+            <div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+                <span class="material-icons text-white text-xl">health_and_safety</span>
+            </div>
+            <span class="font-bold text-xl tracking-tight">DengueGuard</span>
+        </div>
+        <nav class="px-4 space-y-2">
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors"
+                href="dashboard_overview.html">
+                <span class="material-icons">home</span>
+                <span>Home</span>
+            </a>
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors"
+                href="daily_checkin.html">
+                <span class="material-icons">fact_check</span>
+                <span>Check-in</span>
+            </a>
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-primary text-white font-medium"
+                href="history_episodes.html">
+                <span class="material-icons">history</span>
+                <span>History</span>
+            </a>
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors"
+                href="consult_doctor.html">
+                <span class="material-icons">medical_services</span>
+                <span>Consult Doctor</span>
+            </a>
+        </nav>
+        <div class="absolute bottom-8 w-full px-4">
+            <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors"
+                href="index.html">
+                <span class="material-icons">logout</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <header
+        class="lg:hidden flex justify-between items-center p-4 bg-white dark:bg-background-dark border-b border-gray-200 dark:border-gray-800 sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+                <span class="material-icons text-white text-xl">health_and_safety</span>
+            </div>
+            <span class="font-bold text-xl tracking-tight">DengueGuard</span>
+        </div>
+        <button class="p-2 text-slate-600 dark:text-slate-300">
+            <span class="material-icons">menu</span>
+        </button>
+    </header>
+
+    <main class="lg:ml-64 p-8 lg:p-12 mb-24 lg:mb-0 max-w-7xl mx-auto">
+        <!-- Header -->
+        <header class="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+                <h1 class="text-3xl font-bold tracking-tight">Dengue History</h1>
+                <p class="mt-1 text-slate-600 dark:text-slate-400">Track your past episodes and recovery progress.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button
+                    class="flex items-center gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-2 rounded-lg font-medium shadow-sm hover:bg-slate-50 transition-colors">
+                    <span class="material-icons text-xl">file_download</span>
+                    Export All Data
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Overview -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Total Episodes</p>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-3xl font-bold text-slate-900 dark:text-white">03</span>
+                    <span class="text-xs text-slate-500">Record</span>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Check-ins Logged</p>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-3xl font-bold text-slate-900 dark:text-white">42</span>
+                    <span class="text-xs text-slate-500">Total Days</span>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Last Recovery</p>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-3xl font-bold text-green-500">100%</span>
+                    <span class="text-xs text-slate-500">Complete</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Episodes List -->
+        <section>
+            <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">history_edu</span>
+                Past Episodes
+            </h2>
+            <div class="space-y-4">
+                <!-- Episode 1 (Active) -->
+                <a href="history_episode_details.html"
+                    class="block bg-white dark:bg-slate-900 rounded-xl border-l-4 border-primary shadow-sm hover:shadow-md transition-shadow p-6 group">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-3 mb-1">
+                                <span
+                                    class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Dengue
+                                    - Oct 2023</span>
+                                <span
+                                    class="bg-primary/10 text-primary px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide">Ongoing</span>
+                            </div>
+                            <p class="text-sm text-slate-500">Started on Oct 18, 2023 (6 Days ago)</p>
+                        </div>
+                        <div class="flex items-center gap-6 text-sm text-slate-500">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">fact_check</span>
+                                <span>12 Check-ins</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">description</span>
+                                <span>2 Reports</span>
+                            </div>
+                            <span
+                                class="material-icons text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Episode 2 (Past) -->
+                <a href="history_episode_details.html"
+                    class="block bg-white dark:bg-slate-900 rounded-xl border-l-4 border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow p-6 group">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-3 mb-1">
+                                <span
+                                    class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Viral
+                                    Fever - Aug 2022</span>
+                                <span
+                                    class="bg-slate-100 dark:bg-slate-800 text-slate-500 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide">Recovered</span>
+                            </div>
+                            <p class="text-sm text-slate-500">Aug 12 - Aug 19, 2022 (7 Days)</p>
+                        </div>
+                        <div class="flex items-center gap-6 text-sm text-slate-500">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">fact_check</span>
+                                <span>7 Check-ins</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">description</span>
+                                <span>1 Report</span>
+                            </div>
+                            <span
+                                class="material-icons text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Episode 3 (Past) -->
+                <a href="history_episode_details.html"
+                    class="block bg-white dark:bg-slate-900 rounded-xl border-l-4 border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow p-6 group">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-3 mb-1">
+                                <span
+                                    class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Dengue
+                                    - Jul 2021</span>
+                                <span
+                                    class="bg-slate-100 dark:bg-slate-800 text-slate-500 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide">Recovered</span>
+                            </div>
+                            <p class="text-sm text-slate-500">Jul 05 - Jul 15, 2021 (10 Days)</p>
+                        </div>
+                        <div class="flex items-center gap-6 text-sm text-slate-500">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">fact_check</span>
+                                <span>23 Check-ins</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">description</span>
+                                <span>4 Reports</span>
+                            </div>
+                            <span
+                                class="material-icons text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="assets/scripts/main.js"></script>
+</body>
+
+</html>
